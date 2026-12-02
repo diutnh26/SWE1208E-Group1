@@ -1,8 +1,8 @@
 # SWE1208E - Group 1: Kanban Task Management
 
-Group project for the SWE1208E Front-End Programming course at UEF (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
+Group project for the SWE1208E Front-End Programming course (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
-> **Status:** Milestone 1 in progress (design and static UI). Progress report on 14/12/2026, final report on 07/01/2027.
+> **Status:** Milestone 1 in progress (design and static UI).
 
 ## Overview
 
@@ -113,16 +113,17 @@ SWE1208E-Group1/
 ### Branches
 
 - `main`: stable code, deployed to the public site
-- `dev`: integration branch for finished features
+- `ky-branch`: branch created for member for specific task. Will be merged to main once completed
+- `hieu-branch`: branch created for member for specific task. Will be merged to main once completed
 - `feature/<short-name>`: one branch per task, created from `dev` (for example `feature/board-layout`)
 
 ### Workflow
 
-1. Update your local `dev`: `git checkout dev` then `git pull`.
+1. Update your local `ky-branch`: `git checkout ky-branch` then `git pull`.
 2. Create a feature branch: `git checkout -b feature/<short-name>`.
 3. Commit small, focused changes.
-4. Push the branch and open a pull request into `dev`. Another member reviews before merging.
-5. `dev` is merged into `main` at each milestone.
+4. Push the branch and open a pull request into `ky-branch`. Another member reviews before merging.
+5. `ky-branch` is merged into `main` at each milestone.
 
 ### Commit messages
 
