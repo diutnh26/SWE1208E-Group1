@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="author" content="Nguyen Thi Dieu Tinh">
+        <title>Group 1</title>
+    </head>
+    <body>
+        <header>
+            <div>
+                <h2>LOGO</h2>
+                <nav>
+                <a href="boards.html"><strong>Boards</strong></a> 
+                <a href="calendar.html">Lịch</a> 
+                <a href="statistics.html">Thống kê</a> 
+                <a href="admin.html">Quản trị </a>
+                </nav>
+            </div>
+
+            <div>
+                <button type="button"> 🌙 </button>
+                <span> Tên Người Dùng </span>
+                <button type="button"> Đăng Xuất </button>
+            </div>
+        </header>
+        <hr>
+
+        <main>
+            <section>
+                <h1> Boards Của Tôi </h1>
+                <form action="#" method="get">
+                    <input type="search" name="search" placeholder="Tìm board...">
+
+                 <select name="sort">
+                    <option value="newest">Mới cập nhật</option>
+                    <option value="oldest">Cũ nhất</option>
+                    <option value="name">Theo tên</option>
+                </select>
+                    <button type="button">Tạo Board</button>
+                </form>
+            </section>
+
+            <section>
+                <article>
+                    <h2>[Tên Board 1]</h2>
+                    <button type="button">...</button>
+                    <p>0 task · 0 cột</p>
+                    <progress value="0" max="100"></progress>
+                    <p>
+                         Hoàn thành 0%
+                        <span>Cập nhật --/--</span>
+                    </p>
+                </article>
+
+                <article>
+                    <h2>[Tên Board 2]</h2>
+                    <button type="button">...</button>
+                    <p>0 task · 0 cột</p>
+                    <progress value="0" max="100"></progress>
+                    <p>
+                         Hoàn thành 0%
+                        <span>Cập nhật --/--</span>
+                    </p>
+                </article>
+
+                <article>
+                    <h2>[Tên Board 3]</h2>
+                    <button type="button">...</button>
+                    <p>0 task · 0 cột</p>
+                    <progress value="0" max="100"></progress>
+                    <p>
+                         Hoàn thành 0%
+                        <span>Cập nhật --/--</span>
+                    </p>
+                </article>
+
+                <article>
+                    <a href=""create_board.html">
+                        <h2>+ Tạo Board Mới</h2>
+                    </a>
+                </article>
+            </section>
+            
+            <section>
+                <h3> Trạng Thái rỗng (khi chưa có board ) </h3>
+                <p> [Hình ảnh minh họa] </p>
+                <p> Bạn chưa có board nào </p>
+                <button type="button"> Tạo Board đầu tiên </button>
+            </section>
+
+            <section>
+                <h3> Trạng Thái loading và lỗi</h3>
+                <h4> Loading </h4>
+                <p> Đang tải dữ liệu... </p>
+
+                <h4> Lỗi </h4>
+                <p> Không thể tải dữ liệu </p>
+                <button type="button"> Thử lại </button>
+            </section>
+        </main>
+        <footer>
+            <p>@ 2026 - Hệ thống quản lý công việc</p>
+    </body>
+</html>
