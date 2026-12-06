@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register.html</title>
+</head>
+<body>
+    <header>
+        <div class="logo">LOGO</div>
+    </header>
+    <main>
+        <div class="register-box">
+            <h1>Tạo tài khoản</h1>
+            <form>
+                <div class="form-group">
+                    <label for="fullname">Họ tên</label><br>
+                    <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn A" required /><br>
+                    <br>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" placeholder="ten@gmail.com" required />
+                    <br>
+                    <small>[Ví dụ lỗi: "Email đã được sử dụng"]</small><br>
+                    <br>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label><br>
+                    <input type="password" id="password" name="password" minlength="8" required />
+                    <br>
+                    <small>Tối thiểu 8 ký tự, có chữ và số</small><br>
+                    <br>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Xác nhận mật khẩu</label><br>
+                    <input type="password" id="confirm-password" name="password" required /><br>
+                    <br>
+                </div>
+
+                <button type="submit">Đăng ký</button>
+                <p class="login">Đã có tài khoản 
+                    <a href="#">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

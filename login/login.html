@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login.html</title>
+</head>
+<body>
+    <header>
+        <div class="logo">LOGO</div>
+    </header>
+    <main>
+        <div class="login-box">
+            <h1>Đăng nhập</h1>
+               <p class="description">Dùng tài khoản đã đăng ký hoặc tài khoản mẫu.</p> 
+        </div>
+        <form>
+            <div class="error">[Vùng thông báo lỗi: "Email hoặc mật khẩu không đúng"]<br>
+            <br>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label><br>
+                <input type="email" id="email" name="email" placeholder="ten@gmail.com" required />
+                <br><br>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label><br>
+                <input type="password" id="password" name="password" placeholder="......." required /><br>
+                <small>[Lỗi hiển thị ngay dưới ô khi bỏ trống]</small>
+                <br><br>
+            </div>
+
+            <button type="submit">Đăng nhập</button><br>
+            <br>
+        </form>
+        <div class="demo-account">
+            Tài khoản mẫu: member@demo.com . 
+            <br>
+            admin@demo.com
+            <br> 
+            [Mật khẩu mẫu]
+            <br> 
+        </div>
+        
+        <p class="register">Chưa có tài khoản?
+            <a href="#">Đăng ký</a>
+        </p>
+    </main>
+</body>
+</html>
