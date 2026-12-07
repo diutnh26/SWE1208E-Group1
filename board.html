@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group 1</title>
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+
+<body>
+    <header>
+        <header class="header">
+        <div class="header-left">
+            <h2 class="logo">LOGO</h2>
+
+            <nav>
+                <a href="boards.html" class="active">Boards</a>
+                <a href="#">Lịch</a>
+                <a href="#">Thống kê</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <button class="theme-btn">🌙</button>
+            <span class="avatar"></span>
+            <button class="logout-btn">Đăng xuất</button>
+        </div>
+        <hr>
+    </header>
+
+        <section class="board-header">
+            <div class="board-title">
+                <a href="boards.html">Boards</a>
+                <h1>[Tên board 1]</h1>
+                <button class="rename-btn">Đổi Tên</button>
+            </div>
+            
+            <div class="board-actions">
+               <button>Undo</button>
+               <button>Redo</button>
+               <button>Import JSON</button>
+               <button>Export JSON</button>
+            </div>
+        </section> 
+        
+        <section class="filter-section">
+            <input type="search"placeholder="Tìm kiếm tiêu đề, mô tả, ...">
+
+            <select>
+                <option>Nhãn: Tất cả</option>
+                <option>Thiết kế</option>
+                <option> Báo cáo </option>
+                <option>Code</option>
+            </select>
+
+            <select>
+                <option>Ưu tiên: Tất cả</option>
+                <option>Ưu tiên cao</option>
+                <option>Ưu tiên trung bình</option>
+                <option>Ưu tiên thấp</option>
+            </select>
+
+             <select>
+            <option>Hạn chót: tất cả</option>
+            <option>Quá hạn</option>
+            <option>Hôm nay</option>
+            <option>Chưa có hạn</option>
+        </select>
+
+        <select>
+            <option>Người được giao</option>
+            <option>Nguyễn Văn A</option>
+            <option>Trần Văn B</option>
+        </select>
+
+        <select>
+            <option>Sắp xếp: hạn chót</option>
+            <option>Ngày tạo</option>
+            <option>Độ ưu tiên</option>
+            <option>Tên công việc</option>
+        </select>
+        <button class="clear-btn">Xóa bộ lọc</button>
+    </section>
+    <hr>
+
+    <main class="board-container">
+        <section class="board-columns">
+            <div class="column-header">
+                <h3> To do</h3>
+                <span>3</span>
+                <button>...</button>
+            </div>
+
+            <article class="task-card overdue">
+                <div class="task-labels">
+                    <span class="label">Thiết kế</span>
+                    <span class="priority high">Ưu tiên cao</span>
+                </div>
+
+                <h4> [Tiêu đề task] </h4>
+                <div class="task-info">
+                    <span class="deadline overdue-text"><u>Quá hạn [dd/mm]</u></span>
+                    <span> 0/3 </span>
+                    <div class="avatars">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <div class="task-labels">
+                    <span class="label">Báo cáo</span>
+                </div>
+
+                <h4>[Tiêu đề task]</h4>
+
+                <div class="task-info">
+                    <span>Hạn [dd/mm]</span>
+                    <div class="avatars">
+                        <span></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="task-card">
+                <h4>[Tiêu đề task]</h4>
+                <div class="task-info">
+                    <span>Chưa có hạn</span>
+                </div>
+            </article>
+
+            <button class="add-task-btn">+ Thêm task</button>
+        </section>
+        </section>
+
+        <section class="board-column">
+
+            <div class="column-header">
+                <h3>In progress</h3>
+                <span>2</span>
+                <button>...</button>
+            </div>
+
+            <article class="task-card dragging">
+
+                <span class="drag-status">[Trạng thái đang kéo]</span>
+
+                <h4>[Tiêu đề task]</h4>
+
+                <div class="progress-bar">
+                    <div class="progress-value"></div>
+                </div>
+
+                <div class="task-info">
+                    <span>Hạn [dd/mm]</span>
+                    <span> 0/0</span>
+                    <div class="avatars">
+                        <span></span>
+                    </div>
+                </div>
+
+            </article>
+
+            <div class="drop-area">
+                Vị trí thả
+            </div>
+
+            <article class="task-card">
+
+                <div class="task-labels">
+                    <span class="label">Code</span>
+                    <span class="priority medium">Ưu tiên TB</span>
+                </div>
+
+                <h4>[Tiêu đề task]</h4>
+
+                <div class="move-buttons">
+                    <button>←</button>
+                    <button>→</button>
+                    <span>nút di chuyển dự phòng</span>
+                </div>
+
+            </article>
+
+            <button class="add-task-btn">+ Thêm task</button>
+
+        </section>
+
+        <section class="board-column">
+
+            <div class="column-header">
+                <h3>Done</h3>
+                <span>1</span>
+                <button>...</button>
+            </div>
+
+            <article class="task-card completed">
+                <h4>[Tiêu đề task]</h4>
+                <div class="task-info">
+                    <span>☑ 4/4</span>
+                </div>
+            </article>
+
+            <button class="add-task-btn">+ Thêm task</button>
+
+        </section>
+
+        <section class="add-column">
+            <button>+ Thêm cột</button>
+        </section>
+    </main>
+    <footer>
+        <p>© 2026 - Hệ thống quản lý công việc</p>
+    </footer>
+</body>
+</html>
