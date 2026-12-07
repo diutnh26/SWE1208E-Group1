@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: whitesmoke;
+}
+header{
+    height: 90px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+}
+.logo{
+    background-color: #eee;
+    padding: 18px;
+    width: 150px;
+    text-align: center;
+    font-weight: bold;
+}
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vc-90px);
+    padding: 30px 15px;
+}
+.login-box{
+    width: 500px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
