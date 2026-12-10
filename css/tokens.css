@@ -1,0 +1,150 @@
+/* =========================================================
+   tokens.css: bảng mã màu của Kanban Board (SWE1208E, Nhóm 1)
+   File này chỉ chứa biến màu. Kích thước, khoảng cách, cỡ chữ
+   viết trực tiếp bằng px trong base.css và css/pages/<trang>.css
+   Giao diện sáng là mặc định; giao diện tối ghi đè trong
+   [data-theme="dark"] trên thẻ <html>.
+   Bảng màu gốc lấy từ "Color Tokens" (08/12/2026): dải xanh dương
+   lạnh làm chủ đạo, nền xanh rất nhạt, bốn màu ấm để nhấn.
+   Mọi cặp chữ/nền đã kiểm tra đạt WCAG AA (>= 4.5:1).
+   Chi tiết: docs/design-tokens.md
+   ========================================================= */
+
+:root {
+  /* ---------- Bảng màu gốc (palette) ---------- */
+  /* Primary */
+  --palette-primary-600: #284ba3;   /* thêm: làm đậm từ #3366E6 đề xuất để đạt AA trên nền trang */
+  --palette-primary-500: #4476f5;
+  --palette-primary-400: #799fff;
+  --palette-primary-300: #a2bbfb;
+  --palette-primary-200: #b6ccfe;
+
+  /* Text */
+  --palette-text-primary: #284ba3;
+  --palette-text-secondary: #4f62cd;
+  --palette-text-muted: #95a2e1;    /* chỉ dùng trang trí: 2.32:1, không dùng cho chữ cần đọc */
+  --palette-text-on-primary: #ffffff;
+
+  /* Surface */
+  --palette-surface-backdrop: #d1eaff;
+  --palette-surface-backdrop-soft: #f1f9ff;
+  --palette-surface-base: #e3f0fb;
+  --palette-surface-card: #f4f9fd;
+  --palette-surface-raised: #ffffff;
+
+  /* Accent */
+  --palette-accent-coral: #f77f89;
+  --palette-accent-peach: #fab691;
+  --palette-accent-pink: #ff8da2;
+  --palette-accent-hot-pink: #ff3274;
+
+  /* Neutral */
+  --palette-neutral-900: #15192c;
+  --palette-neutral-700: #3b4161;
+  --palette-neutral-black: #000000;
+
+  /* ---------- Màu nền và bề mặt ---------- */
+  --color-bg: var(--palette-surface-base);              /* nền trang */
+  --color-surface: var(--palette-surface-raised);       /* card, modal, header */
+  --color-surface-muted: var(--palette-surface-card);   /* nền cột Kanban, ô nhập bị khóa */
+  --color-border: var(--palette-primary-200);           /* viền mảnh, đường kẻ */
+  --color-border-strong: #7c86bb;   /* viền ô nhập, viền card (>= 3:1), làm đậm từ text-muted */
+
+  /* ---------- Màu chữ ---------- */
+  --color-text-black: var(--palette-neutral-black);
+  --color-text: var(--palette-text-primary);            /* chữ chính */
+  --color-text-secondary: var(--palette-text-secondary); /* chữ phụ đậm: tiêu đề phụ, phần đầu màn hình */
+  --color-text-muted: #5463aa;      /* chữ phụ, nhãn nhỏ (làm đậm từ #5B6BB8 đề xuất để đạt AA trên nền trang) */
+  --color-text-on-primary: var(--palette-text-on-primary);
+
+  /* ---------- Màu thương hiệu ---------- */
+  --color-primary: var(--palette-primary-600);          /* nút, link, tab đang chọn */
+  --color-primary-hover: var(--palette-text-primary);
+  --color-primary-subtle: var(--palette-surface-backdrop); /* nền mục đang chọn, tab active */
+  --color-focus: var(--palette-primary-500);            /* vòng focus bàn phím */
+
+  /* ---------- Màu nhấn (ấm) ---------- */
+  /* Nền đặc chỉ dùng cho một đến hai thành phần mỗi màn hình để giữ tác dụng thu hút.
+     Vị trí dùng từng màu: docs/design-tokens.md, mục "Vị trí dùng màu nhấn ấm" */
+  --color-accent: var(--palette-accent-peach);          /* thẻ nổi bật, avatar */
+  --color-accent-alt: var(--palette-accent-pink);       /* thẻ nổi bật thứ hai, avatar thứ hai */
+  --color-accent-subtle: #fff1e8;                       /* nền thẻ tô ấm nhạt (peach) */
+  --color-accent-alt-subtle: #ffeef1;                   /* nền thẻ tô ấm nhạt (pink) */
+  --color-accent-dot: var(--palette-accent-coral);      /* chấm đánh dấu (không chứa chữ) */
+  --color-brand-accent: var(--palette-accent-hot-pink); /* chữ nhấn trong logo: chỉ chữ lớn đậm (3.5:1) */
+  --color-text-on-accent: var(--palette-neutral-900);   /* chữ trên nền nhấn: không dùng chữ trắng */
+
+  /* ---------- Màu trạng thái (chữ / nền nhạt) ---------- */
+  --color-success: #1a6b42;
+  --color-success-subtle: #e3f4ea;
+  --color-warning: #8f5b00;
+  --color-warning-subtle: #fbf0d9;
+  --color-danger: #b3302a;
+  --color-danger-subtle: #fbe7e5;
+
+  /* ---------- Độ ưu tiên task ---------- */
+  --color-priority-high: var(--color-danger);
+  --color-priority-high-bg: var(--color-danger-subtle);
+  --color-priority-medium: var(--color-warning);
+  --color-priority-medium-bg: var(--color-warning-subtle);
+  --color-priority-low: var(--color-success);
+  --color-priority-low-bg: var(--color-success-subtle);
+
+  /* ---------- Bảng màu nhãn và màu card (nền / chữ) ---------- */
+  --color-label-blue-bg: #99afe2;   --color-label-blue-text: #284ba3;
+  --color-label-green-bg: #d5f0d0;  --color-label-green-text: #1c6b43;
+  --color-label-amber-bg: #ffe9ba;  --color-label-amber-text: #7a4e00;
+  --color-label-red-bg: #fce5e3;    --color-label-red-text: #a82e27;
+  --color-label-purple-bg: #efe6fb; --color-label-purple-text: #6b3bb0;
+  --color-label-teal-bg: #ddf3f2;   --color-label-teal-text: #13675f;
+
+  /* ---------- Màu bóng đổ và vòng focus ô nhập ---------- */
+  --color-shadow-sm: rgba(21, 25, 44, 0.08);    /* card task */
+  --color-shadow-md: rgba(21, 25, 44, 0.12);    /* hover, dropdown */
+  --color-shadow-lg: rgba(21, 25, 44, 0.20);    /* modal, menu mobile */
+  --color-focus-ring: rgba(68, 118, 245, 0.35); /* viền sáng quanh ô nhập khi focus */
+  --color-backdrop: rgba(21, 25, 44, 0.55);     /* nền mờ phía sau modal */
+}
+
+[data-theme="dark"] {
+  --color-bg: var(--palette-neutral-900);
+  --color-surface: #1e2440;
+  --color-surface-muted: #262d4d;
+  --color-border: var(--palette-neutral-700);
+  --color-border-strong: #7480b8;
+
+  --color-text: var(--palette-surface-base);
+  --color-text-secondary: var(--palette-primary-300);
+  --color-text-muted: #aab4da;
+  --color-text-on-primary: var(--palette-neutral-900);
+
+  --color-primary: var(--palette-primary-400);
+  --color-primary-hover: var(--palette-primary-300);
+  --color-primary-subtle: #2a3566;
+  --color-focus: var(--palette-primary-300);
+
+  /* Màu nhấn đặc giữ nguyên: peach, pink, coral vẫn đi với chữ neutral-900.
+     Nền ấm nhạt và chữ logo đổi sang bản tối */
+  --color-accent-subtle: #3a2b26;
+  --color-accent-alt-subtle: #3b2333;
+  --color-brand-accent: var(--palette-accent-pink);
+
+  --color-success: #5cc98d;
+  --color-success-subtle: #16301f;
+  --color-warning: #e7b550;
+  --color-warning-subtle: #33280f;
+  --color-danger: #f07a72;
+  --color-danger-subtle: #3a1a18;
+
+  --color-label-blue-bg: #1f2b4d;   --color-label-blue-text: #a9bcf7;
+  --color-label-green-bg: #173326;  --color-label-green-text: #86d9a9;
+  --color-label-amber-bg: #3a2c10;  --color-label-amber-text: #f0c46a;
+  --color-label-red-bg: #3e1b19;    --color-label-red-text: #f5a39d;
+  --color-label-purple-bg: #2d2145; --color-label-purple-text: #c9aef3;
+  --color-label-teal-bg: #123533;   --color-label-teal-text: #7fd6cf;
+
+  --color-shadow-sm: rgba(0, 0, 0, 0.4);
+  --color-shadow-md: rgba(0, 0, 0, 0.45);
+  --color-shadow-lg: rgba(0, 0, 0, 0.6);
+  --color-focus-ring: rgba(121, 159, 255, 0.45);
+}

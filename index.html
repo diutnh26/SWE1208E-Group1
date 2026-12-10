@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bảng Kanban quản lý công việc nhóm: tạo board, thêm task, kéo thả giữa các cột, dữ liệu lưu trên trình duyệt."
+    />
+    <title>nextUP · Quản lý công việc nhóm</title>
+    <link rel="icon" href="assets/images/logo.png" width="100" height="100" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/index.css" />
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body>
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="index.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text"
+          >next<strong class="logo__accent">UP</strong></span
+        >
+      </a>
+      <!-- Thanh điều hướng -->
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="main-nav__link" href="#features">Tính năng</a>
+        <a class="main-nav__link" href="#demo">Board demo</a>
+      </nav>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <a class="btn btn--ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn--primary hide-mobile" href="register.html">Đăng ký</a>
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main conten ------------------------------- -->
+    <!-- ------------------------------------------------------------------------- -->
+    <main id="main-content">
+      <!-- 1. Hero: tiêu đề, mô tả, nút hành động: css/pages/index.css -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-title">
+              Quản lý công việc nhóm chỉ với một bảng Kanban
+            </h1>
+            <p class="hero__lead">
+              Tạo board cho từng dự án, thêm task với hạn chót và nhãn, rồi kéo
+              thả qua các cột To do, In progress, Done. Dữ liệu được lưu ngay
+              trên trình duyệt của bạn.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="register.html">
+                Bắt đầu miễn phí
+              </a>
+              <a class="btn" href="#demo">Xem board demo</a>
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <img
+              class="hero__visual-img"
+              src="assets/images/homepage-illustration.svg"
+              alt="Homepage illustration"
+              width="1380"
+              height="960"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- 2. Tính năng: css/pages/index.css -->
+      <section
+        class="section section--muted"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <div class="section__header">
+            <h2 id="features-title">Tính năng</h2>
+          </div>
+          <ul class="feature-grid">
+            <li class="feature">
+              <span
+                class="feature__icon feature__icon--drag"
+                aria-hidden="true"
+              ></span>
+              <h3 class="feature__title">Kéo thả task</h3>
+              <p>
+                Di chuyển task giữa các cột bằng chuột, hoặc bằng nút di chuyển
+                khi dùng bàn phím và điện thoại.
+              </p>
+            </li>
+            <li class="feature">
+              <span
+                class="feature__icon feature__icon--checklist"
+                aria-hidden="true"
+              ></span>
+              <h3 class="feature__title">Checklist và tiến độ</h3>
+              <p>
+                Chia task thành các việc nhỏ và theo dõi phần trăm hoàn thành
+                qua thanh tiến độ.
+              </p>
+            </li>
+            <li class="feature">
+              <span
+                class="feature__icon feature__icon--calendar"
+                aria-hidden="true"
+              ></span>
+              <h3 class="feature__title">Lịch và thống kê</h3>
+              <p>
+                Xem task theo hạn chót trên lịch, nhận biết task quá hạn và theo
+                dõi biểu đồ tiến độ.
+              </p>
+            </li>
+            <li class="feature">
+              <span
+                class="feature__icon feature__icon--storage"
+                aria-hidden="true"
+              ></span>
+              <h3 class="feature__title">Lưu trên trình duyệt</h3>
+              <p>
+                Không cần máy chủ: board, task và cài đặt được lưu lại khi bạn
+                tải lại trang.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. Board demo chỉ đọc: css/pages/index.css -->
+      <section class="section" id="demo" aria-labelledby="demo-title">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="demo-title">Board demo</h2>
+            <span class="chip chip--outline">Chế độ chỉ đọc</span>
+            <p class="text-muted">
+              Đăng nhập để tạo và chỉnh sửa board của bạn.
+            </p>
+          </div>
+        </div>
+        <div class="board" aria-label="Board demo chỉ đọc">
+          <section
+            class="board-column board-column--todo"
+            aria-labelledby="demo-todo"
+          >
+            <div class="board-column__header">
+              <h3 class="board-column__title" id="demo-todo">To do</h3>
+              <span class="board-column__count">3</span>
+            </div>
+            <ul class="board-column__list">
+              <li class="task-card">
+                <div class="chip-list">
+                  <span class="chip chip--purple">Thiết kế</span>
+                  <span class="priority priority--high">Ưu tiên cao</span>
+                </div>
+                <h4 class="task-card__title">Thiết kế trang đăng nhập</h4>
+                <div class="task-card__meta">
+                  <span class="due">Hạn 08/12</span>
+                </div>
+              </li>
+              <li class="task-card">
+                <div class="chip-list">
+                  <span class="chip chip--amber">Báo cáo</span>
+                </div>
+                <h4 class="task-card__title">Viết mục tiêu dự án</h4>
+                <div class="task-card__meta">
+                  <span class="due">Hạn 10/12</span>
+                </div>
+              </li>
+              <li class="task-card">
+                <h4 class="task-card__title">Chuẩn bị slide giới thiệu</h4>
+                <div class="task-card__meta">
+                  <span class="due">Chưa có hạn</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="board-column board-column--progress"
+            aria-labelledby="demo-progress"
+          >
+            <div class="board-column__header">
+              <h3 class="board-column__title" id="demo-progress">
+                In progress
+              </h3>
+              <span class="board-column__count">2</span>
+            </div>
+            <ul class="board-column__list">
+              <li class="task-card">
+                <div class="chip-list">
+                  <span class="chip chip--blue">Code</span>
+                  <span class="priority priority--medium">Trung bình</span>
+                </div>
+                <h4 class="task-card__title">Dựng layout trang board</h4>
+                <div
+                  class="progress"
+                  role="img"
+                  aria-label="Hoàn thành 3 trên 5 việc nhỏ"
+                >
+                  <div class="progress__bar" style="width: 60%"></div>
+                </div>
+                <div class="task-card__meta">
+                  <span class="due">Hạn 09/12</span>
+                  <span class="task-card__checklist">3/5 việc</span>
+                </div>
+              </li>
+              <li class="task-card">
+                <div class="chip-list">
+                  <span class="chip chip--blue">Code</span>
+                </div>
+                <h4 class="task-card__title">Viết CSS cho component nút</h4>
+                <div class="task-card__meta">
+                  <span class="due">Hạn 08/12</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section
+            class="board-column board-column--done"
+            aria-labelledby="demo-done"
+          >
+            <div class="board-column__header">
+              <h3 class="board-column__title" id="demo-done">Done</h3>
+              <span class="board-column__count">1</span>
+            </div>
+            <ul class="board-column__list">
+              <li class="task-card task-card--done">
+                <h4 class="task-card__title">Phân tích yêu cầu</h4>
+                <div class="task-card__meta">
+                  <span class="task-card__checklist">4/4 việc</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Footer: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <footer class="site-footer">
+      <p>SWE1208E · Nhóm 1 · Front-End Programming</p>
+      <p>
+        <a href="https://github.com/diutnh26/SWE1208E-Group1">
+          Mã nguồn trên GitHub
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

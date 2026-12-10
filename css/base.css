@@ -1,0 +1,467 @@
+/* =========================================================
+   base.css: quy tắc dùng chung cho cả 8 trang
+   1. Reset và định dạng mặc định theo thẻ HTML
+   2. Liên kết bỏ qua đến nội dung chính  (a.skip-link)
+   3. Khung nội dung  (.container)
+   4. Header  (header.site-header)
+   5. Footer  (footer.site-footer)
+   6. Giảm chuyển động theo cài đặt hệ điều hành
+   Đơn vị chuẩn: px. Màu lấy từ tokens.css (nạp trước file này).
+   Phần nội dung riêng của từng trang nằm trong css/pages/<trang>.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Reset và định dạng mặc định theo thẻ HTML
+   --------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 24px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+canvas {
+  height: auto;
+}
+
+canvas {
+  max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   2. Khung nội dung  (.container)
+   Giới hạn bề rộng 1240px và căn giữa, dùng cho main và các section
+   --------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ---------------------------------------------------------
+   5. Header  (header.site-header)
+   Thứ tự con: logo > điều hướng chính > nhóm hành động
+   (nút, thông tin người dùng, menu mobile)
+   --------------------------------------------------------- */
+
+/* Header: thanh dính trên cùng, xếp các phần con theo hàng ngang */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-text);
+}
+
+.logo img {
+  width: 56px;
+  height: 56px;
+  margin-right: -2px;
+  padding-right: 0;
+}
+
+.logo__text {
+  font-family: "impact", sans-serif;
+  font-size: 32px;
+  font-weight: lighter;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--palette-primary-500) 30%,
+    #8b5cf6 65%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.02rem;
+  margin-left: -2px;
+  padding-left: 0;
+}
+
+/* Phần chữ nhấn trong logo (tương tự huy hiệu logo màu ấm ở ảnh tham chiếu) */
+.logo__accent {
+  color: var(--color-brand-accent);
+  font-weight: 900;
+}
+
+/* Điều hướng chính: ẩn trên mobile, hiện từ 1024px */
+.main-nav {
+  display: none;
+  gap: 4px;
+}
+
+.main-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.main-nav__link:hover {
+  color: var(--color-text);
+}
+
+.main-nav__link[aria-current="page"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Nhóm hành động: đẩy sang sát lề phải */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Nút (dùng ở header và mọi trang) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 2px 28px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.btn:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.btn--ghost {
+  line-height: 1.2;
+  padding: -8px 28px;
+  border-color: var(--color-primary-hover);;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.btn--primary {
+  line-height: 1.2;
+  padding: -8px 28px;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: 999px;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-text-on-primary);
+}
+
+.btn--icon {
+  width: 42px;
+  padding: 0;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Thông tin người dùng: ẩn trên mobile, hiện từ 768px */
+.user-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Avatar chữ viết tắt (dùng ở header và thẻ task trên board.html)
+   Nền ấm đại diện cho con người, như nhân vật minh họa ở ảnh tham chiếu */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Ẩn trên mobile (ví dụ nút Đăng ký, Đăng xuất), hiện từ 768px */
+.hide-mobile {
+  display: none;
+}
+
+/* Menu mobile: nút ba gạch mở bảng liên kết, ẩn từ 1024px */
+.mobile-menu {
+  position: relative;
+}
+
+.mobile-menu > summary {
+  list-style: none;
+}
+
+.mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 260px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 16px 40px var(--color-shadow-lg);
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mobile-menu__link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.mobile-menu__link[aria-current="page"] {
+  background: var(--color-primary-subtle);
+  font-weight: 700;
+}
+
+.mobile-menu__divider {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    padding: 0 24px;
+  }
+
+  .user-chip {
+    display: flex;
+  }
+
+  .hide-mobile {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header {
+    gap: 24px;
+  }
+
+  .main-nav {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Màn hình rộng hơn 1240px: căn nội dung header thẳng hàng với .container */
+@media (min-width: 1240px) {
+  .site-header {
+    padding-left: calc(50% - 596px);
+    padding-right: calc(50% - 596px);
+  }
+}
+
+/* ---------------------------------------------------------
+   5. Footer  (footer.site-footer)
+   --------------------------------------------------------- */
+
+/* Footer: xếp các đoạn chữ theo hàng ngang, tự xuống dòng trên mobile */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-black);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding: 12px 24px;
+  }
+}
+
+/* Màn hình rộng hơn 1240px: căn nội dung footer thẳng hàng với .container */
+@media (min-width: 1240px) {
+  .site-footer {
+    padding-left: calc(50% - 596px);
+    padding-right: calc(50% - 596px);
+  }
+}
+
+/* ---------------------------------------------------------
+   6. Giảm chuyển động theo cài đặt hệ điều hành
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
