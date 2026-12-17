@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Đăng nhập vào Kanban Board để quản lý board và task của bạn."
+    />
+    <title>Đăng nhập</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/login.css" />
+    <!--  Add this to HTML head for font awesome    -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body class="auth-page">
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="index.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+      </a>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <main class="auth-main" id="main-content">
+      <!-- Mốc 1: các ô nhập không có thuộc tính name nên khi gửi form, URL không chứa email hay mật khẩu.
+         Mốc 2: JavaScript chặn submit, kiểm tra dữ liệu theo id và lưu phiên vào localStorage. -->
+      <!-- 3. Form đăng nhập: css/pages/login.css -->
+      <form
+        class="auth-card"
+        action="boards.html"
+        method="get"
+        aria-labelledby="login-title"
+      >
+        <div class="auth-card__intro">
+          <h1 id="login-title">Đăng nhập</h1>
+          <p>Dùng tài khoản đã đăng ký hoặc một tài khoản mẫu bên dưới.</p>
+        </div>
+        <!-- Vùng thông báo lỗi: ẩn mặc định, JavaScript hiển thị ở Mốc 2 -->
+        <div class="alert alert--danger" role="alert" hidden>
+          Email hoặc mật khẩu không đúng.
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-email">
+            Email
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="email"
+            id="login-email"
+            autocomplete="email"
+            placeholder="ten@email.com"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-password">
+            Mật khẩu
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="password"
+            id="login-password"
+            autocomplete="current-password"
+            minlength="8"
+            required
+            aria-describedby="login-password-hint"
+          />
+          <span class="field__hint" id="login-password-hint">
+            Tối thiểu 8 ký tự
+          </span>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" />
+          Ghi nhớ đăng nhập
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">
+          Đăng nhập
+        </button>
+        <div class="demo-accounts">
+          <strong>Tài khoản mẫu</strong>
+          <span class="demo-accounts__hint">Bấm để tự điền email và mật khẩu</span>
+          <div class="demo-accounts__list">
+            <button
+              class="btn demo-accounts__btn"
+              type="button"
+              data-email="member@demo.com"
+              data-password="demo1234"
+            >
+              <span class="demo-accounts__role">Member</span>
+              member@demo.com
+            </button>
+            <button
+              class="btn demo-accounts__btn"
+              type="button"
+              data-email="admin@demo.com"
+              data-password="demo1234"
+            >
+              <span class="demo-accounts__role">Admin</span>
+              admin@demo.com
+            </button>
+          </div>
+        </div>
+        <p class="auth-card__switch">
+          Chưa có tài khoản?
+          <a href="register.html">Đăng ký</a>
+        </p>
+      </form>
+    </main>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Script ------------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <script>
+      // Bấm nút tài khoản mẫu -> tự điền email và mật khẩu vào form
+      document.querySelectorAll(".demo-accounts__btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const email = document.getElementById("login-email");
+          const password = document.getElementById("login-password");
+          email.value = btn.dataset.email;
+          password.value = btn.dataset.password;
+          [email, password].forEach((el) =>
+            el.dispatchEvent(new Event("input", { bubbles: true })),
+          );
+          password.focus();
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,8 +1,8 @@
 # SWE1208E - Group 1: Kanban Task Management
 
-Group project for the SWE1208E Front-End Programming course (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
+Group project for the SWE1208E Front-End Programming course at UEF (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
-> **Status:** Milestone 1 in progress (design and static UI).
+> **Status:** Milestone 1 in progress (design and static UI). Progress report on 14/12/2026, final report on 07/01/2027.
 
 ## Overview
 
@@ -69,7 +69,7 @@ Sample accounts for testing will be listed here once the data layer is in place.
 
 ## Project Structure
 
-Planned structure; folders are added as work progresses.
+Current structure. `js/` and `data/` are filled in during Milestone 2.
 
 ```text
 SWE1208E-Group1/
@@ -82,13 +82,21 @@ SWE1208E-Group1/
 ├── stats.html
 ├── admin.html          # User and board management (Admin)
 ├── css/
-│   ├── tokens.css      # Design tokens (colors, type, spacing, radius, shadow)
-│   ├── base.css
-│   └── components.css
+│   ├── tokens.css      # Color variables only (light and dark themes)
+│   ├── base.css        # Reset, element defaults, shared regions: header, footer, buttons
+│   └── pages/          # One stylesheet per page, ordered top to bottom
+│       ├── index.css
+│       ├── login.css
+│       ├── register.css
+│       ├── boards.css
+│       ├── board.css
+│       ├── calendar.css
+│       ├── stats.css
+│       └── admin.css
 ├── js/                 # ES modules (data layer, auth, pages)
 ├── data/               # JSON seed data
 ├── assets/
-│   ├── images/
+│   ├── images/         # logo.svg (logo and favicon)
 │   └── icons/
 ├── docs/
 │   └── design-tokens.md
@@ -97,7 +105,7 @@ SWE1208E-Group1/
 
 ## Documentation
 
-- [Design tokens](docs/design-tokens.md): color palette, typography, spacing, radius and shadow tokens, light and dark themes
+- [Design tokens](docs/design-tokens.md): color variables for light and dark themes, plus the px scales for type, spacing, radius and shadow
 - Wireframes and site map: low-fidelity wireframes for 8 pages, desktop and mobile (link shared within the team)
 
 ## Team Members
@@ -113,17 +121,16 @@ SWE1208E-Group1/
 ### Branches
 
 - `main`: stable code, deployed to the public site
-- `ky-branch`: branch created for member for specific task. Will be merged to main once completed
-- `hieu-branch`: branch created for member for specific task. Will be merged to main once completed
+- `dev`: integration branch for finished features
 - `feature/<short-name>`: one branch per task, created from `dev` (for example `feature/board-layout`)
 
 ### Workflow
 
-1. Update your local `ky-branch`: `git checkout ky-branch` then `git pull`.
+1. Update your local `dev`: `git checkout dev` then `git pull`.
 2. Create a feature branch: `git checkout -b feature/<short-name>`.
 3. Commit small, focused changes.
-4. Push the branch and open a pull request into `ky-branch`. Another member reviews before merging.
-5. `ky-branch` is merged into `main` at each milestone.
+4. Push the branch and open a pull request into `dev`. Another member reviews before merging.
+5. `dev` is merged into `main` at each milestone.
 
 ### Commit messages
 
@@ -144,4 +151,8 @@ Example: `feat: add task modal with form validation`
 
 - Format with Prettier on save; 2-space indentation, UTF-8, LF line endings
 - File and folder names in lowercase, words separated by hyphens
-- Use design tokens from `css/tokens.css`; avoid hard-coded colors, font sizes and spacing
+- Colors come from `css/tokens.css` via `var(--color-...)`; never hard-code a color in page CSS
+- Sizes, spacing and font sizes are written in px, chosen from the scales in `docs/design-tokens.md`
+- Each page loads `tokens.css`, `base.css` and its own file in `css/pages/`. Inside a page file, rules follow the page from top to bottom (main sections, then modals), parents before children, with the section's `@media` rules at the end of that section
+- Shared regions (skip link, header, buttons, footer) live only in `css/base.css`; change them there once for all eight pages
+- HTML comments mark each region with its stylesheet and section number, for example `<!-- 3. Thanh tìm kiếm và lọc: css/pages/boards.css -->`

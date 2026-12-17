@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Danh sách board của bạn trên Kanban Board."
+    />
+    <title>Board của tôi · Kanban Board</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/boards.css" />
+    <!--  Add this to HTML head for font awesome    -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body>
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="boards.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+      </a>
+      <!-- Thanh điều hướng -->
+      <nav class="main-nav" aria-label="Điều hướng ứng dụng">
+        <a class="main-nav__link" href="boards.html" aria-current="page">
+          Boards
+        </a>
+        <a class="main-nav__link" href="calendar.html">Lịch</a>
+        <a class="main-nav__link" href="stats.html">Thống kê</a>
+      </nav>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+        <div class="user-chip">
+          <span class="avatar">DT</span>
+          <span>Diệu Tình</span>
+        </div>
+        <a class="btn btn--ghost btn--logout hide-mobile" href="login.html">Đăng xuất</a>
+        <details class="mobile-menu">
+          <summary class="btn btn--icon" aria-label="Mở menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav class="mobile-menu__panel" aria-label="Menu ứng dụng">
+            <a class="mobile-menu__link" href="boards.html" aria-current="page">
+              Boards
+            </a>
+            <a class="mobile-menu__link" href="calendar.html">Lịch</a>
+            <a class="mobile-menu__link" href="stats.html">Thống kê</a>
+            <div class="mobile-menu__divider"></div>
+            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 1. Vùng nội dung chính: css/pages/boards.css -->
+    <main class="container page" id="main-content">
+      <!-- 2. Tiêu đề trang: css/pages/boards.css -->
+      <div class="page-header">
+        <h1 class="page-header__title">Board của tôi</h1>
+        <a class="btn btn--primary" href="#new-board">+ Tạo board</a>
+      </div>
+      <!-- 3. Thanh tìm kiếm và lọc: css/pages/boards.css -->
+      <form class="toolbar" role="search" aria-label="Tìm và sắp xếp board">
+        <div class="toolbar__search">
+          <label class="visually-hidden" for="board-search">Tìm board</label>
+          <input
+            class="input"
+            type="search"
+            id="board-search"
+            placeholder="Tìm board theo tên..."
+          />
+        </div>
+        <label class="visually-hidden" for="board-sort">Sắp xếp board</label>
+        <select class="input" id="board-sort">
+          <option>Mới cập nhật</option>
+          <option>Tên A đến Z</option>
+          <option>Nhiều task nhất</option>
+        </select>
+      </form>
+      <!-- 4. Lưới board: css/pages/boards.css -->
+      <ul class="board-grid" aria-label="Danh sách board">
+        <li class="board-card board-card--accent">
+          <div class="board-card__header">
+            <h2 class="board-card__title">
+              <a href="board.html">Đồ án Front-End</a>
+            </h2>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn board Đồ án Front-End"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <p class="text-muted">12 task · 3 cột</p>
+          <div class="progress" role="img" aria-label="Hoàn thành 45%">
+            <div class="progress__bar" style="width: 45%"></div>
+          </div>
+          <div class="board-card__footer">
+            <span>Hoàn thành 45%</span>
+            <span>Cập nhật 05/12</span>
+          </div>
+        </li>
+        <li class="board-card board-card--accent-alt">
+          <div class="board-card__header">
+            <h2 class="board-card__title">
+              <a href="board.html">Báo cáo tiến độ</a>
+            </h2>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn board Báo cáo tiến độ"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <p class="text-muted">8 task · 4 cột</p>
+          <div class="progress" role="img" aria-label="Hoàn thành 20%">
+            <div class="progress__bar" style="width: 20%"></div>
+          </div>
+          <div class="board-card__footer">
+            <span>Hoàn thành 20%</span>
+            <span>Cập nhật 04/12</span>
+          </div>
+        </li>
+        <li class="board-card">
+          <div class="board-card__header">
+            <h2 class="board-card__title">
+              <a href="board.html">Việc cá nhân</a>
+            </h2>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn board Việc cá nhân"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <p class="text-muted">5 task · 3 cột</p>
+          <div class="progress" role="img" aria-label="Hoàn thành 80%">
+            <div class="progress__bar" style="width: 80%"></div>
+          </div>
+          <div class="board-card__footer">
+            <span>Hoàn thành 80%</span>
+            <span>Cập nhật 01/12</span>
+          </div>
+        </li>
+        <li>
+          <a class="board-card board-card--new" href="#new-board">
+            + Board mới
+          </a>
+        </li>
+      </ul>
+      <!-- 5. Mẫu trạng thái rỗng, đang tải, lỗi: css/pages/boards.css -->
+      <section aria-labelledby="states-title">
+        <h2 class="visually-hidden" id="states-title">
+          Mẫu trạng thái giao diện
+        </h2>
+        <!-- Mẫu trạng thái: JavaScript chọn hiển thị trạng thái phù hợp ở Mốc 2 -->
+        <div class="state-grid">
+          <div>
+            <p class="state-grid__label">Trạng thái rỗng (khi chưa có board)</p>
+            <div class="empty-state">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M9 3v18M15 3v18" />
+              </svg>
+              <p class="empty-state__title">
+                <strong>Bạn chưa có board nào</strong>
+              </p>
+              <p>Tạo board đầu tiên để bắt đầu sắp xếp công việc.</p>
+              <a class="btn btn--primary" href="#new-board">
+                + Tạo board đầu tiên
+              </a>
+            </div>
+          </div>
+          <div>
+            <p class="state-grid__label">Trạng thái đang tải và lỗi</p>
+            <div class="stack">
+              <div class="skeleton-row" aria-hidden="true">
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+              </div>
+              <div class="alert alert--danger" role="status">
+                Không tải được dữ liệu.
+                <a href="boards.html">Thử lại</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Modal ------------------------------------- -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 6. Modal tạo board: css/pages/boards.css -->
+    <div
+      class="modal"
+      id="new-board"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="new-board-title"
+    >
+      <a class="modal__backdrop" href="#" aria-label="Đóng"></a>
+      <form class="modal__panel">
+        <div class="modal__header">
+          <h2 class="modal__title" id="new-board-title">Tạo board mới</h2>
+          <a class="btn btn--icon btn--ghost" href="#" aria-label="Đóng">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </a>
+        </div>
+        <div class="field">
+          <label class="field__label" for="board-name">
+            Tên board
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="text"
+            id="board-name"
+            maxlength="60"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="board-desc">Mô tả</label>
+          <textarea class="input" id="board-desc" maxlength="200"></textarea>
+        </div>
+        <p class="field__hint">
+          Board mới có sẵn ba cột: To do, In progress, Done.
+        </p>
+        <div class="modal__footer">
+          <a class="btn" href="#">Hủy</a>
+          <button class="btn btn--primary" type="submit">Tạo board</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

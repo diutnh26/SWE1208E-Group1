@@ -1,0 +1,521 @@
+/* =========================================================
+   Danh sách board (boards.html)
+   Thứ tự: từ trên xuống dưới theo bố cục trang, phần tử cha trước phần tử con.
+   Mỗi phần đặt quy tắc responsive (@media) ngay cuối phần đó.
+   Header, footer và nút dùng chung nằm trong base.css.
+   Đơn vị chuẩn: px. Màu lấy từ tokens.css.
+   Yêu cầu nạp sau tokens.css và base.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Vùng nội dung chính  (main#main-content.container.page)
+   --------------------------------------------------------- */
+
+/* Nền trang trắng như vùng làm việc của monday.com; card nổi nhờ viền và bóng */
+body {
+  background-color: var(--surface);
+}
+
+/* Khung trang */
+/* Khung trang. Nhịp dọc theo thang 4/8:
+   khối liền kề 24px; khối bám sát khối nó mô tả 12-16px;
+   nhóm nội dung mới 32px (48px từ 768px).
+   Dùng margin-top trên khối đứng sau (".page > * + *") để từng cặp khối
+   có thể gần hoặc xa hơn, thay vì một gap chung cho cả trang. */
+.page {
+  display: flex;
+  flex-direction: column;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.page > * {
+  min-width: 0;
+}
+
+.page > * + * {
+  margin-top: 24px;
+}
+
+/* Thanh lọc đi sát lưới board mà nó lọc */
+.page > .toolbar + .board-grid {
+  margin-top: 16px;
+}
+
+/* Phần mẫu trạng thái là nhóm nội dung khác: tách xa hơn */
+.page > section {
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .page > section {
+    margin-top: 48px;
+  }
+}
+
+/* Desktop: khoảng cách dọc gọn hơn. Trang vẫn cuộn bình thường
+   vì số board có thể nhiều */
+@media (min-width: 1024px) {
+  .page {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .page > section {
+    margin-top: 32px;
+  }
+}
+
+/* ---------------------------------------------------------
+   2. Tiêu đề trang  (div.page-header)
+   --------------------------------------------------------- */
+
+/* Tiêu đề trang */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header__title {
+  flex: 1 1 auto;
+}
+
+/* ---------------------------------------------------------
+   3. Thanh tìm kiếm và lọc  (form.toolbar)
+   --------------------------------------------------------- */
+
+/* Thanh công cụ */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar__search {
+  flex: 1 1 220px;
+}
+
+/* Ẩn trực quan, vẫn đọc được bằng trình đọc màn hình */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ô nhập: cao 40px, bo 10px, vòng sáng khi focus */
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.input:hover {
+  border-color: var(--text);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.input--invalid,
+.input:user-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.toolbar .input {
+  width: auto;
+  min-width: 0;
+}
+
+.toolbar__search .input {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .toolbar__search {
+    flex: 0 1 320px;
+  }
+
+  .input {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* ---------------------------------------------------------
+   4. Lưới board  (ul.board-grid)
+   --------------------------------------------------------- */
+
+/* Lưới board */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .board-grid {
+    gap: 24px;
+  }
+}
+
+/* Card board: bo 16px, dải màu chính phía trên như thẻ sản phẩm của monday.com,
+   hover nhấc lên */
+.board-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  /* Cộng thêm 6px của dải màu để nội dung cách dải đúng 24px như hai bên */
+  padding-top: calc(24px + 6px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+    transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.board-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--primary);
+}
+
+.board-card:hover {
+  box-shadow: 0 12px 32px var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* Board tô ấm: nền nhạt và dải màu đặc phía trên.
+   Chữ giữ màu xanh (đạt AA trên nền ấm nhạt), chỉ dải màu là nền đặc */
+.board-card--accent {
+  background: var(--accent-bg);
+}
+
+.board-card--accent::before {
+  background: var(--accent);
+}
+
+.board-card--accent-alt {
+  background: var(--accent-2-bg);
+}
+
+.board-card--accent-alt::before {
+  background: var(--accent-2);
+}
+
+.board-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.board-card__title {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.board-card__title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.board-card__title a:hover {
+  color: var(--primary);
+}
+
+/* Chữ phụ */
+.text-muted {
+  color: var(--muted);
+}
+
+/* Thanh tiến độ */
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success);
+}
+
+.board-card__footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Ô tạo board mới: viền nét đứt, hover chuyển màu chính */
+.board-card--new {
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border: 2px dashed var(--border-strong);
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.board-card--new::before {
+  display: none;
+}
+
+.board-card--new:hover {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  box-shadow: none;
+  color: var(--primary);
+}
+
+/* ---------------------------------------------------------
+   5. Mẫu trạng thái rỗng, đang tải, lỗi  (section)
+   --------------------------------------------------------- */
+
+/* Mẫu trạng thái */
+.state-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+
+.state-grid__label {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Trạng thái rỗng */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  background: var(--surface-alt);
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+}
+
+.empty-state__title {
+  font-size: 18px;
+  color: var(--text);
+}
+
+/* Xếp dọc */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack > * {
+  min-width: 0;
+}
+
+/* Hàng skeleton */
+.skeleton-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Skeleton đang tải */
+.skeleton {
+  border-radius: 16px;
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-row .skeleton {
+  height: 96px;
+}
+
+/* Thông báo */
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.alert--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+@keyframes skeleton-pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+@media (min-width: 768px) {
+  .state-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .empty-state {
+    padding: 32px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   6. Modal tạo board  (div#new-board.modal)
+   --------------------------------------------------------- */
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--backdrop);
+}
+
+.modal:target {
+  display: flex;
+}
+
+.modal__backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* Bảng modal: bo góc lớn, bóng sâu */
+.modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 24px 16px;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: 0 24px 64px var(--shadow-lg);
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.modal__title {
+  flex: 1;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+/* Trường nhập */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.field__label .required {
+  color: var(--danger);
+}
+
+/* Ô nhập nhiều dòng */
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field__hint {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .modal {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modal__panel {
+    max-width: 560px;
+    padding: 32px;
+    border-radius: 24px;
+  }
+}

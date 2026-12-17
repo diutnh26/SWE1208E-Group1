@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Thống kê task theo trạng thái, tỷ lệ hoàn thành và nhãn."
+    />
+    <title>Thống kê · Kanban Board</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/stats.css" />
+    <!--  Add this to HTML head for font awesome    -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body class="app-page">
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="boards.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+      </a>
+      <!-- Thanh điều hướng -->
+      <nav class="main-nav" aria-label="Điều hướng ứng dụng">
+        <a class="main-nav__link" href="boards.html">Boards</a>
+        <a class="main-nav__link" href="calendar.html">Lịch</a>
+        <a class="main-nav__link" href="stats.html" aria-current="page">
+          Thống kê
+        </a>
+      </nav>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+        <div class="user-chip">
+          <span class="avatar">DT</span>
+          <span>Diệu Tình</span>
+        </div>
+        <a class="btn btn--ghost btn--logout hide-mobile" href="login.html">Đăng xuất</a>
+        <details class="mobile-menu">
+          <summary class="btn btn--icon" aria-label="Mở menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav class="mobile-menu__panel" aria-label="Menu ứng dụng">
+            <a class="mobile-menu__link" href="boards.html">Boards</a>
+            <a class="mobile-menu__link" href="calendar.html">Lịch</a>
+            <a class="mobile-menu__link" href="stats.html" aria-current="page">
+              Thống kê
+            </a>
+            <div class="mobile-menu__divider"></div>
+            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 1. Vùng nội dung chính: css/pages/stats.css -->
+    <main class="container page" id="main-content">
+      <!-- 2. Tiêu đề trang: css/pages/stats.css -->
+      <div class="page-header">
+        <h1 class="page-header__title">Thống kê</h1>
+        <label class="visually-hidden" for="stats-board">Chọn board</label>
+        <select class="input" id="stats-board">
+          <option>Board: tất cả</option>
+          <option>Đồ án Front-End</option>
+          <option>Báo cáo tiến độ</option>
+        </select>
+      </div>
+      <!-- 3. Các ô chỉ số: css/pages/stats.css -->
+      <section class="kpi-grid" aria-label="Chỉ số tổng quan">
+        <div class="kpi">
+          <span class="kpi__label">Tổng số task</span>
+          <span class="kpi__value">25</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Đã hoàn thành</span>
+          <span class="kpi__value">9</span>
+        </div>
+        <div class="kpi kpi--accent">
+          <span class="kpi__label">Tỷ lệ hoàn thành</span>
+          <span class="kpi__value">36%</span>
+        </div>
+        <div class="kpi kpi--accent-alt">
+          <span class="kpi__label">Quá hạn</span>
+          <span class="kpi__value">2</span>
+        </div>
+      </section>
+      <!-- 4. Ghi chú: css/pages/stats.css -->
+      <p class="field__hint">
+        Số liệu mẫu cho giao diện tĩnh; ở Mốc 2 được tính từ dữ liệu board.
+      </p>
+      <!-- 5. Các khung biểu đồ: css/pages/stats.css -->
+      <div class="chart-grid">
+        <section class="panel" aria-labelledby="chart-status-title">
+          <h2 class="panel__title" id="chart-status-title">
+            Task theo trạng thái
+          </h2>
+          <div class="chart-placeholder">
+            <canvas
+              id="chart-status"
+              width="320"
+              height="220"
+              aria-label="Biểu đồ cột số task theo trạng thái"
+              role="img"
+            ></canvas>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="chart-rate-title">
+          <h2 class="panel__title" id="chart-rate-title">Tỷ lệ hoàn thành</h2>
+          <div class="chart-placeholder">
+            <canvas
+              id="chart-rate"
+              width="220"
+              height="220"
+              aria-label="Biểu đồ vòng tỷ lệ task hoàn thành"
+              role="img"
+            ></canvas>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="chart-label-title">
+          <h2 class="panel__title" id="chart-label-title">Task theo nhãn</h2>
+          <div class="chart-placeholder">
+            <canvas
+              id="chart-label"
+              width="320"
+              height="220"
+              aria-label="Biểu đồ thanh số task theo nhãn"
+              role="img"
+            ></canvas>
+          </div>
+        </section>
+      </div>
+      <p class="field__hint">Ba khung biểu đồ được vẽ bằng Chart.js ở Mốc 2.</p>
+    </main>
+  </body>
+</html>

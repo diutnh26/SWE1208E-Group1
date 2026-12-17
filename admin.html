@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Trang quản trị nextUP: quản lý người dùng mẫu và xem tất cả board."
+    />
+    <title>Quản trị · Kanban Board</title>
+    <link rel="icon" href="assets/images/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/admin.css" />
+    <!-- Font Awesome: icon mặt trăng, mặt trời của nút đổi giao diện -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body class="app-page">
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="boards.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text"
+          >next<strong class="logo__accent">UP</strong></span
+        >
+      </a>
+      <!-- Thanh điều hướng -->
+      <nav class="main-nav" aria-label="Điều hướng ứng dụng">
+        <a class="main-nav__link" href="boards.html">Boards</a>
+        <a class="main-nav__link" href="calendar.html">Lịch</a>
+        <a class="main-nav__link" href="stats.html">Thống kê</a>
+        <a class="main-nav__link" href="admin.html" aria-current="page">
+          Quản trị
+        </a>
+      </nav>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+        <div class="user-chip">
+          <span class="avatar">AD</span>
+          <span>Quản trị viên</span>
+        </div>
+        <a class="btn btn--ghost hide-mobile" href="login.html">Đăng xuất</a>
+        <details class="mobile-menu">
+          <summary class="btn btn--icon" aria-label="Mở menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav class="mobile-menu__panel" aria-label="Menu ứng dụng">
+            <a class="mobile-menu__link" href="boards.html">Boards</a>
+            <a class="mobile-menu__link" href="calendar.html">Lịch</a>
+            <a class="mobile-menu__link" href="stats.html">Thống kê</a>
+            <a class="mobile-menu__link" href="admin.html" aria-current="page">
+              Quản trị
+            </a>
+            <div class="mobile-menu__divider"></div>
+            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 1. Vùng nội dung chính: css/pages/admin.css -->
+    <main class="container page" id="main-content">
+      <!-- 2. Tiêu đề trang: css/pages/admin.css -->
+      <div class="page-header">
+        <div class="page-header__text">
+          <h1 class="page-header__title">Quản trị hệ thống</h1>
+          <p class="page-header__subtitle">
+            Quản lý người dùng mẫu và theo dõi mọi board trong hệ thống.
+          </p>
+        </div>
+        <span class="chip chip--outline">Vai trò: Admin</span>
+      </div>
+
+      <!-- 3. Thẻ số liệu tổng quan: css/pages/admin.css -->
+      <section aria-labelledby="overview-title">
+        <h2 class="visually-hidden" id="overview-title">Tổng quan hệ thống</h2>
+        <ul class="stat-grid">
+          <li class="stat-card stat-card--accent">
+            <p class="stat-card__label">Người dùng</p>
+            <p class="stat-card__value">14</p>
+            <p class="stat-card__note">12 Member · 2 Admin</p>
+          </li>
+          <li class="stat-card stat-card--accent-alt">
+            <p class="stat-card__label">Board</p>
+            <p class="stat-card__value">9</p>
+            <p class="stat-card__note">3 board cập nhật tuần này</p>
+          </li>
+          <li class="stat-card">
+            <p class="stat-card__label">Task</p>
+            <p class="stat-card__value">64</p>
+            <p class="stat-card__note">Hoàn thành 41%</p>
+          </li>
+          <li class="stat-card">
+            <p class="stat-card__label">Task quá hạn</p>
+            <p class="stat-card__value stat-card__value--danger">5</p>
+            <p class="stat-card__note">Cần nhắc người phụ trách</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Tab quản trị: css/pages/admin.css -->
+      <nav class="tabs" aria-label="Mục quản trị">
+        <a class="tabs__link" href="#users" aria-current="true">Người dùng</a>
+        <a class="tabs__link" href="#all-boards">Tất cả board</a>
+      </nav>
+
+      <!-- 5. Danh sách người dùng: css/pages/admin.css -->
+      <section class="stack" id="users" aria-labelledby="users-title">
+        <div class="section-header">
+          <h2 class="section-header__title" id="users-title">Người dùng</h2>
+          <a class="btn btn--primary" href="#user-form">+ Thêm người dùng</a>
+        </div>
+
+        <form
+          class="toolbar"
+          role="search"
+          aria-label="Tìm, lọc và sắp xếp người dùng"
+        >
+          <div class="toolbar__search">
+            <label class="visually-hidden" for="user-search">
+              Tìm người dùng
+            </label>
+            <input
+              class="input"
+              type="search"
+              id="user-search"
+              placeholder="Tìm theo tên hoặc email..."
+            />
+          </div>
+          <label class="visually-hidden" for="user-role">
+            Lọc theo vai trò
+          </label>
+          <select class="input" id="user-role">
+            <option>Vai trò: tất cả</option>
+            <option>Member</option>
+            <option>Admin</option>
+          </select>
+          <label class="visually-hidden" for="user-sort">
+            Sắp xếp người dùng
+          </label>
+          <select class="input" id="user-sort">
+            <option>Mới tạo gần đây</option>
+            <option>Tên A đến Z</option>
+            <option>Nhiều board nhất</option>
+          </select>
+        </form>
+
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="visually-hidden">
+              Danh sách người dùng mẫu, trang 1 trên 3
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Người dùng</th>
+                <th scope="col">Vai trò</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Số board</th>
+                <th scope="col">Ngày tạo</th>
+                <th scope="col">
+                  <span class="visually-hidden">Thao tác</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar">AD</span>
+                    <div>
+                      <p class="user-cell__name">Quản trị viên</p>
+                      <p class="user-cell__email">admin@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip chip--blue">Admin</span></td>
+                <td><span class="chip chip--success">Hoạt động</span></td>
+                <td>0</td>
+                <td>20/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Quản trị viên"
+                    >
+                      Sửa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar--alt">DT</span>
+                    <div>
+                      <p class="user-cell__name">Nguyễn Thị Diệu Tình</p>
+                      <p class="user-cell__email">member@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip">Member</span></td>
+                <td><span class="chip chip--success">Hoạt động</span></td>
+                <td>3</td>
+                <td>21/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Nguyễn Thị Diệu Tình"
+                    >
+                      Sửa
+                    </a>
+                    <a
+                      class="btn btn--sm btn--danger"
+                      href="#delete-user"
+                      aria-label="Xóa Nguyễn Thị Diệu Tình"
+                    >
+                      Xóa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar">MH</span>
+                    <div>
+                      <p class="user-cell__name">Hoàng Minh Hiếu</p>
+                      <p class="user-cell__email">hieu@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip">Member</span></td>
+                <td><span class="chip chip--success">Hoạt động</span></td>
+                <td>2</td>
+                <td>21/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Hoàng Minh Hiếu"
+                    >
+                      Sửa
+                    </a>
+                    <a
+                      class="btn btn--sm btn--danger"
+                      href="#delete-user"
+                      aria-label="Xóa Hoàng Minh Hiếu"
+                    >
+                      Xóa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar--alt">TK</span>
+                    <div>
+                      <p class="user-cell__name">Lê Nguyễn Thư Kỳ</p>
+                      <p class="user-cell__email">ky@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip">Member</span></td>
+                <td><span class="chip chip--success">Hoạt động</span></td>
+                <td>2</td>
+                <td>22/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Lê Nguyễn Thư Kỳ"
+                    >
+                      Sửa
+                    </a>
+                    <a
+                      class="btn btn--sm btn--danger"
+                      href="#delete-user"
+                      aria-label="Xóa Lê Nguyễn Thư Kỳ"
+                    >
+                      Xóa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar">VA</span>
+                    <div>
+                      <p class="user-cell__name">Trần Văn An</p>
+                      <p class="user-cell__email">an@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip">Member</span></td>
+                <td><span class="chip chip--muted">Tạm khóa</span></td>
+                <td>1</td>
+                <td>25/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Trần Văn An"
+                    >
+                      Sửa
+                    </a>
+                    <a
+                      class="btn btn--sm btn--danger"
+                      href="#delete-user"
+                      aria-label="Xóa Trần Văn An"
+                    >
+                      Xóa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar--alt">TH</span>
+                    <div>
+                      <p class="user-cell__name">Phạm Thu Hà</p>
+                      <p class="user-cell__email">ha@demo.com</p>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="chip">Member</span></td>
+                <td><span class="chip chip--success">Hoạt động</span></td>
+                <td>0</td>
+                <td>28/11/2026</td>
+                <td>
+                  <div class="table__actions">
+                    <a
+                      class="btn btn--sm"
+                      href="#user-form"
+                      aria-label="Sửa Phạm Thu Hà"
+                    >
+                      Sửa
+                    </a>
+                    <a
+                      class="btn btn--sm btn--danger"
+                      href="#delete-user"
+                      aria-label="Xóa Phạm Thu Hà"
+                    >
+                      Xóa
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="pagination" aria-label="Phân trang người dùng">
+          <p class="pagination__info">Hiển thị 1 đến 6 trên 14 người dùng</p>
+          <ul class="pagination__list">
+            <li>
+              <a
+                class="pagination__link"
+                href="#users"
+                aria-label="Trang trước"
+              >
+                ←
+              </a>
+            </li>
+            <li>
+              <a class="pagination__link" href="#users" aria-current="page">
+                1
+              </a>
+            </li>
+            <li><a class="pagination__link" href="#users">2</a></li>
+            <li><a class="pagination__link" href="#users">3</a></li>
+            <li>
+              <a class="pagination__link" href="#users" aria-label="Trang sau">
+                →
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+
+      <!-- 6. Tất cả board: css/pages/admin.css -->
+      <section class="stack" id="all-boards" aria-labelledby="all-boards-title">
+        <div class="section-header">
+          <h2 class="section-header__title" id="all-boards-title">
+            Tất cả board
+          </h2>
+          <p class="text-muted">
+            Admin xem được mọi board, kể cả board của Member khác.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="visually-hidden">
+              Tất cả board trong hệ thống
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Tên board</th>
+                <th scope="col">Chủ sở hữu</th>
+                <th scope="col">Số task</th>
+                <th scope="col">Hoàn thành</th>
+                <th scope="col">Cập nhật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="table__link" href="board.html">Đồ án Front-End</a>
+                </td>
+                <td>Diệu Tình</td>
+                <td>12</td>
+                <td>
+                  <div class="progress-cell">
+                    <div
+                      class="progress"
+                      role="img"
+                      aria-label="Hoàn thành 45%"
+                    >
+                      <div class="progress__bar" style="width: 45%"></div>
+                    </div>
+                    <span>45%</span>
+                  </div>
+                </td>
+                <td>05/12/2026</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="table__link" href="board.html">Báo cáo tiến độ</a>
+                </td>
+                <td>Minh Hiếu</td>
+                <td>8</td>
+                <td>
+                  <div class="progress-cell">
+                    <div
+                      class="progress"
+                      role="img"
+                      aria-label="Hoàn thành 20%"
+                    >
+                      <div class="progress__bar" style="width: 20%"></div>
+                    </div>
+                    <span>20%</span>
+                  </div>
+                </td>
+                <td>04/12/2026</td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="table__link" href="board.html">Việc cá nhân</a>
+                </td>
+                <td>Thư Kỳ</td>
+                <td>5</td>
+                <td>
+                  <div class="progress-cell">
+                    <div
+                      class="progress"
+                      role="img"
+                      aria-label="Hoàn thành 80%"
+                    >
+                      <div class="progress__bar" style="width: 80%"></div>
+                    </div>
+                    <span>80%</span>
+                  </div>
+                </td>
+                <td>01/12/2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Modal ------------------------------------- -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 7. Modal thêm, sửa người dùng: css/pages/admin.css -->
+    <div
+      class="modal"
+      id="user-form"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="user-form-title"
+    >
+      <a class="modal__backdrop" href="#" aria-label="Đóng"></a>
+      <form class="modal__panel">
+        <div class="modal__header">
+          <h2 class="modal__title" id="user-form-title">Thêm người dùng</h2>
+          <a class="btn btn--icon btn--ghost" href="#" aria-label="Đóng">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </a>
+        </div>
+        <div class="field">
+          <label class="field__label" for="user-name">
+            Họ tên
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="text"
+            id="user-name"
+            minlength="2"
+            maxlength="60"
+            autocomplete="name"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="user-email">
+            Email
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="email"
+            id="user-email"
+            autocomplete="email"
+            aria-describedby="user-email-hint"
+            required
+          />
+          <p class="field__hint" id="user-email-hint">
+            Email dùng để đăng nhập, không trùng với người dùng khác.
+          </p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="user-role-select">Vai trò</label>
+            <select class="input" id="user-role-select">
+              <option>Member</option>
+              <option>Admin</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="user-status">Trạng thái</label>
+            <select class="input" id="user-status">
+              <option>Hoạt động</option>
+              <option>Tạm khóa</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <a class="btn" href="#">Hủy</a>
+          <button class="btn btn--primary" type="submit">Lưu</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 8. Modal xác nhận xóa: css/pages/admin.css -->
+    <div
+      class="modal"
+      id="delete-user"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="delete-user-title"
+      aria-describedby="delete-user-desc"
+    >
+      <a class="modal__backdrop" href="#" aria-label="Đóng"></a>
+      <div class="modal__panel modal__panel--sm">
+        <h2 class="modal__title" id="delete-user-title">Xóa người dùng?</h2>
+        <p class="text-muted" id="delete-user-desc">
+          Người dùng và các board họ sở hữu sẽ bị xóa khỏi dữ liệu mẫu. Thao tác
+          này không hoàn tác được.
+        </p>
+        <div class="modal__footer">
+          <a class="btn" href="#">Hủy</a>
+          <a class="btn btn--danger-solid" href="#">Xóa người dùng</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

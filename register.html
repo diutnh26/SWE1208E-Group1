@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tạo tài khoản Kanban Board để bắt đầu quản lý công việc nhóm."
+    />
+    <title>Đăng ký · Kanban Board</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/register.css" />
+    <!--  Add this to HTML head for font awesome    -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body class="auth-page">
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="index.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+      </a>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- 2. Vùng chính: căn giữa form: css/pages/register.css -->
+    <main class="auth-main" id="main-content">
+      <!-- Mốc 1: các ô nhập không có thuộc tính name nên khi gửi form, URL không chứa email hay mật khẩu.
+         Mốc 2: JavaScript chặn submit, kiểm tra dữ liệu theo id và lưu phiên vào localStorage. -->
+      <!-- 3. Form đăng ký: css/pages/register.css -->
+      <form
+        class="auth-card"
+        action="login.html"
+        method="get"
+        aria-labelledby="register-title"
+      >
+        <div class="auth-card__intro">
+          <h1 id="register-title">Tạo tài khoản</h1>
+          <p>Các trường có dấu * là bắt buộc.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="reg-name">
+            Họ tên
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="text"
+            id="reg-name"
+            autocomplete="name"
+            minlength="2"
+            maxlength="60"
+            required
+          />
+        </div>
+        <div class="field">
+          <label class="field__label" for="reg-email">
+            Email
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="email"
+            id="reg-email"
+            autocomplete="email"
+            placeholder="ten@email.com"
+            required
+            aria-describedby="reg-email-error"
+          />
+          <!-- Lỗi trùng email: JavaScript hiển thị ở Mốc 2 -->
+          <span class="field__error" id="reg-email-error" hidden>
+            Email này đã được sử dụng.
+          </span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="reg-password">
+            Mật khẩu
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="password"
+            id="reg-password"
+            autocomplete="new-password"
+            minlength="8"
+            pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+            required
+            aria-describedby="reg-password-hint"
+          />
+          <span class="field__hint" id="reg-password-hint">
+            Tối thiểu 8 ký tự, có cả chữ và số
+          </span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="reg-confirm">
+            Xác nhận mật khẩu
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="password"
+            id="reg-confirm"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">
+          Đăng ký
+        </button>
+        <p class="auth-card__switch">
+          Đã có tài khoản?
+          <a href="login.html">Đăng nhập</a>
+        </p>
+      </form>
+    </main>
+  </body>
+</html>

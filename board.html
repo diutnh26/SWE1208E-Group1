@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="vi">
+  <!-- =================================================================================== -->
+  <!-- ==================================== HEAD ========================================= -->
+  <!-- =================================================================================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bảng Kanban với các cột To do, In progress, Done."
+    />
+    <title>Đồ án Front-End · Kanban Board</title>
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages/board.css" />
+    <!--  Add this to HTML head for font awesome    -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+  </head>
+
+  <!-- =================================================================================== -->
+  <!-- ==================================== BODY ========================================= -->
+  <!-- =================================================================================== -->
+  <body class="app-page">
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
+    <!-- ------------------------------------------------------------------------- -->
+    <header class="site-header">
+      <!-- Logo -->
+      <a class="logo" href="boards.html">
+        <img src="assets/images/logo.png" alt="" width="65" height="65" />
+        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+      </a>
+      <!-- Thanh điều hướng -->
+      <nav class="main-nav" aria-label="Điều hướng ứng dụng">
+        <a class="main-nav__link" href="boards.html" aria-current="page">
+          Boards
+        </a>
+        <a class="main-nav__link" href="calendar.html">Lịch</a>
+        <a class="main-nav__link" href="stats.html">Thống kê</a>
+      </nav>
+      <!-- Nút hành động -->
+      <div class="site-header__actions">
+        <!--==================== Dark Mode Toggle Button ====================-->
+        <div>
+          <input
+            type="checkbox"
+            class="theme-toggle__input"
+            id="toggleBtn"
+            aria-label="Chuyển giao diện sáng hoặc tối"
+          />
+          <label class="theme-toggle" for="toggleBtn">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+            <span class="theme-toggle__ball"></span>
+          </label>
+        </div>
+        <!--=============================== End =============================-->
+        <div class="user-chip">
+          <span class="avatar">DT</span>
+          <span>Diệu Tình</span>
+        </div>
+        <a class="btn btn--ghost btn--logout hide-mobile" href="login.html">Đăng xuất</a>
+        <details class="mobile-menu">
+          <summary class="btn btn--icon" aria-label="Mở menu">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav class="mobile-menu__panel" aria-label="Menu ứng dụng">
+            <a class="mobile-menu__link" href="boards.html" aria-current="page">
+              Boards
+            </a>
+            <a class="mobile-menu__link" href="calendar.html">Lịch</a>
+            <a class="mobile-menu__link" href="stats.html">Thống kê</a>
+            <div class="mobile-menu__divider"></div>
+            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Main content ------------------------------ -->
+    <!-- ------------------------------------------------------------------------- -->
+    <main id="main-content">
+      <!-- 1. Thanh board: tiêu đề, công cụ, bộ lọc: css/pages/board.css -->
+      <div class="board-bar">
+        <div class="container board-bar__inner">
+          <div class="board-bar__top">
+            <a class="board-bar__back" href="boards.html">← Boards</a>
+            <h1 class="board-bar__title">Đồ án Front-End</h1>
+            <button class="btn btn--sm" type="button">Đổi tên</button>
+            <div class="board-bar__actions">
+              <button class="btn btn--icon" type="button" aria-label="Hoàn tác">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 14L4 9l5-5" />
+                  <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                </svg>
+              </button>
+              <button class="btn btn--icon" type="button" aria-label="Làm lại">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 14l5-5-5-5" />
+                  <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+                </svg>
+              </button>
+              <button class="btn hide-mobile" type="button">Import JSON</button>
+              <button class="btn hide-mobile" type="button">Export JSON</button>
+              <a class="btn btn--primary" href="#task-form">+ Task</a>
+            </div>
+          </div>
+          <form class="filters" role="search" aria-label="Tìm và lọc task">
+            <label class="visually-hidden" for="task-search">Tìm task</label>
+            <input
+              class="input"
+              type="search"
+              id="task-search"
+              placeholder="Tìm theo tiêu đề, mô tả..."
+            />
+            <label class="visually-hidden" for="filter-label">
+              Lọc theo nhãn
+            </label>
+            <select class="input" id="filter-label">
+              <option>Nhãn: tất cả</option>
+              <option>Thiết kế</option>
+              <option>Code</option>
+              <option>Báo cáo</option>
+            </select>
+            <label class="visually-hidden" for="filter-priority">
+              Lọc theo độ ưu tiên
+            </label>
+            <select class="input" id="filter-priority">
+              <option>Ưu tiên: tất cả</option>
+              <option>Cao</option>
+              <option>Trung bình</option>
+              <option>Thấp</option>
+            </select>
+            <label class="visually-hidden" for="filter-due">
+              Lọc theo hạn chót
+            </label>
+            <select class="input" id="filter-due">
+              <option>Hạn chót: tất cả</option>
+              <option>Quá hạn</option>
+              <option>Trong tuần này</option>
+              <option>Chưa có hạn</option>
+            </select>
+            <label class="visually-hidden" for="filter-assignee">
+              Lọc theo người được giao
+            </label>
+            <select class="input" id="filter-assignee">
+              <option>Người được giao: tất cả</option>
+              <option>Diệu Tình</option>
+              <option>Minh Hiếu</option>
+              <option>Thư Kỳ</option>
+            </select>
+            <label class="visually-hidden" for="task-sort">Sắp xếp task</label>
+            <select class="input" id="task-sort">
+              <option>Sắp xếp: hạn chót</option>
+              <option>Sắp xếp: độ ưu tiên</option>
+            </select>
+            <button class="btn" type="reset">Xóa bộ lọc</button>
+          </form>
+          <nav class="column-tabs" aria-label="Chuyển nhanh giữa các cột">
+            <a class="column-tabs__link" href="#col-todo">To do · 3</a>
+            <a class="column-tabs__link" href="#col-progress">
+              In progress · 2
+            </a>
+            <a class="column-tabs__link" href="#col-done">Done · 1</a>
+          </nav>
+        </div>
+      </div>
+      <!-- 2. Các cột Kanban: css/pages/board.css -->
+      <div class="board">
+        <section
+          class="board-column board-column--todo"
+          id="col-todo"
+          aria-labelledby="col-todo-title"
+        >
+          <div class="board-column__header">
+            <h2 class="board-column__title" id="col-todo-title">To do</h2>
+            <span class="board-column__count">3</span>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn cột To do"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <ul class="board-column__list">
+            <li class="task-card">
+              <div class="chip-list">
+                <span class="chip chip--purple">Thiết kế</span>
+                <span class="priority priority--high">Ưu tiên cao</span>
+              </div>
+              <h3 class="task-card__title">
+                <a href="#task-detail">Thiết kế trang đăng nhập</a>
+              </h3>
+              <div class="task-card__meta">
+                <span class="due due--overdue">Quá hạn 04/12</span>
+                <span class="task-card__checklist">0/3 việc</span>
+                <span class="avatar-group">
+                  <span class="avatar" title="Diệu Tình">DT</span>
+                  <span class="avatar" title="Thư Kỳ">TK</span>
+                </span>
+              </div>
+              <div class="task-card__move">
+                <button
+                  class="btn btn--sm"
+                  type="button"
+                  aria-label="Chuyển Thiết kế trang đăng nhập sang In progress"
+                >
+                  Chuyển →
+                </button>
+              </div>
+            </li>
+            <li class="task-card">
+              <div class="chip-list">
+                <span class="chip chip--amber">Báo cáo</span>
+                <span class="priority priority--medium">Trung bình</span>
+              </div>
+              <h3 class="task-card__title">
+                <a href="#task-detail">Viết Chương 1</a>
+              </h3>
+              <div class="task-card__meta">
+                <span class="due">Hạn 06/12</span>
+                <span class="avatar-group">
+                  <span class="avatar" title="Minh Hiếu">MH</span>
+                </span>
+              </div>
+            </li>
+            <li class="task-card task-card--teal">
+              <h3 class="task-card__title">
+                <a href="#task-detail">Chuẩn bị slide tiến độ</a>
+              </h3>
+              <div class="task-card__meta">
+                <span class="due">Chưa có hạn</span>
+              </div>
+            </li>
+          </ul>
+          <a class="btn btn--dashed" href="#task-form">+ Thêm task</a>
+        </section>
+        <section
+          class="board-column board-column--progress"
+          id="col-progress"
+          aria-labelledby="col-progress-title"
+        >
+          <div class="board-column__header">
+            <h2 class="board-column__title" id="col-progress-title">
+              In progress
+            </h2>
+            <span class="board-column__count">2</span>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn cột In progress"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <ul class="board-column__list">
+            <li class="task-card">
+              <div class="chip-list">
+                <span class="chip chip--blue">Code</span>
+                <span class="priority priority--medium">Trung bình</span>
+              </div>
+              <h3 class="task-card__title">
+                <a href="#task-detail">Dựng layout trang board</a>
+              </h3>
+              <div
+                class="progress"
+                role="img"
+                aria-label="Hoàn thành 3 trên 5 việc nhỏ"
+              >
+                <div class="progress__bar" style="width: 60%"></div>
+              </div>
+              <div class="task-card__meta">
+                <span class="due">Hạn 10/12</span>
+                <span class="task-card__checklist">3/5 việc</span>
+                <span class="avatar-group">
+                  <span class="avatar" title="Minh Hiếu">MH</span>
+                </span>
+              </div>
+              <div class="task-card__move">
+                <button
+                  class="btn btn--sm"
+                  type="button"
+                  aria-label="Chuyển Dựng layout trang board về To do"
+                >
+                  ← Chuyển
+                </button>
+                <button
+                  class="btn btn--sm"
+                  type="button"
+                  aria-label="Chuyển Dựng layout trang board sang Done"
+                >
+                  Chuyển →
+                </button>
+              </div>
+            </li>
+            <li class="task-card">
+              <div class="chip-list">
+                <span class="chip chip--green">CSS</span>
+                <span class="priority priority--low">Thấp</span>
+              </div>
+              <h3 class="task-card__title">
+                <a href="#task-detail">Viết CSS cho component nút</a>
+              </h3>
+              <div class="task-card__meta">
+                <span class="due">Hạn 08/12</span>
+                <span class="avatar-group">
+                  <span class="avatar" title="Thư Kỳ">TK</span>
+                </span>
+              </div>
+            </li>
+          </ul>
+          <a class="btn btn--dashed" href="#task-form">+ Thêm task</a>
+        </section>
+        <section
+          class="board-column board-column--done"
+          id="col-done"
+          aria-labelledby="col-done-title"
+        >
+          <div class="board-column__header">
+            <h2 class="board-column__title" id="col-done-title">Done</h2>
+            <span class="board-column__count">1</span>
+            <button
+              class="btn btn--icon btn--sm btn--ghost"
+              type="button"
+              aria-label="Tùy chọn cột Done"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+          </div>
+          <ul class="board-column__list">
+            <li class="task-card task-card--done">
+              <h3 class="task-card__title">
+                <a href="#task-detail">Phân tích yêu cầu</a>
+              </h3>
+              <div class="task-card__meta">
+                <span class="task-card__checklist">4/4 việc</span>
+              </div>
+            </li>
+          </ul>
+          <a class="btn btn--dashed" href="#task-form">+ Thêm task</a>
+        </section>
+        <button class="board-column board-column--add" type="button">
+          + Thêm cột
+        </button>
+      </div>
+    </main>
+
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- ----------------------------- Modal ------------------------------------- -->
+    <!-- ------------------------------------------------------------------------- -->
+    <!-- Modal tạo/sửa task: mở bằng liên kết #task-form (Mốc 1), JavaScript điều khiển ở Mốc 2 -->
+    <!-- 3. Modal tạo/sửa task: css/pages/board.css -->
+    <div
+      class="modal"
+      id="task-form"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="task-form-title"
+    >
+      <a class="modal__backdrop" href="#" aria-label="Đóng"></a>
+      <form class="modal__panel">
+        <div class="modal__header">
+          <h2 class="modal__title" id="task-form-title">Tạo task</h2>
+          <a class="btn btn--icon btn--ghost" href="#" aria-label="Đóng">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </a>
+        </div>
+        <div class="field">
+          <label class="field__label" for="task-title">
+            Tiêu đề
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="input"
+            type="text"
+            id="task-title"
+            minlength="3"
+            maxlength="100"
+            required
+            aria-describedby="task-title-error"
+          />
+          <span class="field__error" id="task-title-error" hidden>
+            Tiêu đề không được để trống.
+          </span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="task-desc">Mô tả</label>
+          <textarea
+            class="input"
+            id="task-desc"
+            maxlength="500"
+            aria-describedby="task-desc-hint"
+          ></textarea>
+          <span class="field__hint" id="task-desc-hint">Tối đa 500 ký tự</span>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label class="field__label" for="task-due">Hạn chót</label>
+            <input class="input" type="date" id="task-due" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="task-priority">Độ ưu tiên</label>
+            <select class="input" id="task-priority">
+              <option>Trung bình</option>
+              <option>Cao</option>
+              <option>Thấp</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">Nhãn</legend>
+          <div class="chip-list">
+            <label class="checkbox">
+              <input type="checkbox" checked />
+              Thiết kế
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" />
+              Code
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" />
+              CSS
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" />
+              Báo cáo
+            </label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <div class="field">
+            <label class="field__label" for="task-assignee">
+              Người được giao
+            </label>
+            <select class="input" id="task-assignee">
+              <option>Chưa giao</option>
+              <option>Diệu Tình</option>
+              <option>Minh Hiếu</option>
+              <option>Thư Kỳ</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend class="field__label">Màu card</legend>
+            <div class="color-options">
+              <label class="color-option">
+                <input type="radio" name="card-color" checked />
+                <span style="background: var(--surface)"></span>
+                <span class="visually-hidden">Mặc định</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="card-color" />
+                <span style="background: var(--blue-bg)"></span>
+                <span class="visually-hidden">Xanh dương</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="card-color" />
+                <span style="background: var(--green-bg)"></span>
+                <span class="visually-hidden">Xanh lá</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="card-color" />
+                <span style="background: var(--amber-bg)"></span>
+                <span class="visually-hidden">Vàng</span>
+              </label>
+              <label class="color-option">
+                <input type="radio" name="card-color" />
+                <span style="background: var(--teal-bg)"></span>
+                <span class="visually-hidden">Xanh ngọc</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="modal__footer">
+          <a class="btn" href="#">Hủy</a>
+          <button class="btn btn--primary" type="submit">Lưu task</button>
+        </div>
+      </form>
+    </div>
+    <!-- Modal chi tiết task -->
+    <!-- 4. Modal chi tiết task: css/pages/board.css -->
+    <div
+      class="modal"
+      id="task-detail"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="task-detail-title"
+    >
+      <a class="modal__backdrop" href="#" aria-label="Đóng"></a>
+      <article class="modal__panel">
+        <div class="modal__header">
+          <div style="flex: 1">
+            <p class="text-muted" style="font-size: 12px">
+              Trong cột In progress
+            </p>
+            <h2 class="modal__title" id="task-detail-title">
+              Dựng layout trang board
+            </h2>
+          </div>
+          <a class="btn btn--sm" href="#task-form">Sửa</a>
+          <button class="btn btn--sm btn--danger" type="button">Xóa</button>
+          <a
+            class="btn btn--icon btn--sm btn--ghost"
+            href="#"
+            aria-label="Đóng"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </a>
+        </div>
+        <dl class="detail-meta">
+          <div class="detail-meta__item">
+            <dt><span>Hạn chót</span></dt>
+            <dd><strong>10/12/2026</strong></dd>
+          </div>
+          <div class="detail-meta__item">
+            <dt><span>Độ ưu tiên</span></dt>
+            <dd><strong>Trung bình</strong></dd>
+          </div>
+          <div class="detail-meta__item">
+            <dt><span>Người được giao</span></dt>
+            <dd><strong>Minh Hiếu</strong></dd>
+          </div>
+        </dl>
+        <div class="chip-list">
+          <span class="chip chip--blue">Code</span>
+          <span class="chip chip--green">CSS</span>
+        </div>
+        <p>
+          Dựng bố cục ba cột To do, In progress, Done bằng Flexbox; card task
+          theo design tokens; cuộn ngang trên mobile.
+        </p>
+        <section class="checklist" aria-labelledby="checklist-title">
+          <div class="checklist__header">
+            <h3 id="checklist-title" style="font-size: 16px">Checklist</h3>
+            <span class="text-muted">3/5 · 60%</span>
+          </div>
+          <div
+            class="progress progress--lg"
+            role="progressbar"
+            aria-label="Tiến độ checklist"
+            aria-valuenow="60"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress__bar" style="width: 60%"></div>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" checked />
+            <span class="checklist__done">Khung HTML của cột</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" checked />
+            <span class="checklist__done">CSS card task</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" checked />
+            <span class="checklist__done">Thanh lọc task</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span>Cuộn ngang trên mobile</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span>Kiểm tra W3C Validator</span>
+          </label>
+          <form class="checklist__add">
+            <label class="visually-hidden" for="new-subtask">
+              Việc nhỏ mới
+            </label>
+            <input
+              class="input"
+              type="text"
+              id="new-subtask"
+              placeholder="Thêm việc nhỏ..."
+              maxlength="100"
+            />
+            <button class="btn" type="submit">Thêm</button>
+          </form>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

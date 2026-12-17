@@ -1,0 +1,280 @@
+/* =========================================================
+   Đăng nhập (login.html)
+   Thứ tự: từ trên xuống dưới theo bố cục trang, phần tử cha trước phần tử con.
+   Mỗi phần đặt quy tắc responsive (@media) ngay cuối phần đó.
+   Header, footer và nút dùng chung nằm trong base.css.
+   Đơn vị chuẩn: px. Màu lấy từ tokens.css.
+   Yêu cầu nạp sau tokens.css và base.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Bố cục trang  (body.auth-page)
+   --------------------------------------------------------- */
+
+/* Bố cục trang */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Desktop: trang cao đúng bằng cửa sổ, không cuộn dọc.
+   Form được thu gọn ở phần 3 để vừa cửa sổ laptop 1366x768 */
+@media (min-width: 1024px) {
+  .auth-page {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .auth-page > .site-header {
+    flex-shrink: 0;
+  }
+}
+
+/* ---------------------------------------------------------
+   2. Vùng chính: căn giữa form  (main#main-content.auth-main)
+   --------------------------------------------------------- */
+
+/* Vùng chính: nền xanh nhạt với hai vầng màu mềm phía sau form */
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 16px;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(480px circle at 12% 18%, var(--accent-bg), transparent 70%),
+    radial-gradient(420px circle at 88% 82%, var(--accent-2-bg), transparent 70%);
+}
+
+/* Desktop: bớt khoảng đệm quanh form để form vừa một màn hình.
+   min-height 0 + overflow: chỉ khi cửa sổ thấp bất thường mới cuộn trong vùng này */
+@media (min-width: 1024px) {
+  .auth-main {
+    min-height: 0;
+    padding: 16px 24px;
+    overflow-y: auto;
+  }
+}
+
+/* ---------------------------------------------------------
+   3. Form đăng nhập  (form.auth-card)
+   --------------------------------------------------------- */
+
+/* Thẻ form: card trắng bo góc lớn, bóng mềm lan rộng */
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 64px var(--shadow-md);
+}
+
+.auth-card__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.auth-card__intro p,
+.auth-card__switch {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--muted);
+}
+
+/* Thông báo */
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.alert--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Trường nhập */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.field__label .required {
+  color: var(--danger);
+}
+
+/* Ô nhập: cao 48px, bo 10px, viền đổi màu chính và có vòng sáng khi focus */
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.input:hover {
+  border-color: var(--text);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.input--invalid,
+.input:user-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+
+.field__hint {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+/* Tài khoản mẫu: khối nền nhạt bo góc */
+.demo-accounts {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-alt);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.demo-accounts__hint {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo-accounts__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.demo-accounts__btn {
+  flex: 1 1 140px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 8px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.demo-accounts__btn:hover {
+  box-shadow: 0 4px 12px var(--shadow-md);
+}
+
+.demo-accounts__role {
+  font-weight: 700;
+}
+
+.auth-card__switch {
+  text-align: center;
+}
+
+.auth-card__switch a {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .auth-card {
+    padding: 48px;
+  }
+
+  .input {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+/* Desktop: form gọn theo chiều dọc để cả trang vừa một màn hình.
+   Card rộng hơn một chút để câu giới thiệu nằm trên một dòng */
+@media (min-width: 1024px) {
+  .auth-card {
+    max-width: 560px;
+    gap: 12px;
+    padding: 20px 40px;
+  }
+
+  .auth-card__intro {
+    gap: 4px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .input {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  .checkbox {
+    min-height: 24px;
+  }
+
+  .demo-accounts {
+    padding: 12px 16px;
+  }
+
+  /* Gợi ý nằm cùng hàng với tiêu đề "Tài khoản mẫu" */
+  .demo-accounts__hint {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  .demo-accounts__list {
+    margin-top: 8px;
+  }
+
+  /* Hai tài khoản mẫu đứng cạnh nhau thay vì xếp chồng */
+  .demo-accounts__btn {
+    padding: 8px 16px;
+  }
+}
