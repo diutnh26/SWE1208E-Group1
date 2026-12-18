@@ -19,7 +19,6 @@
    Bảng màu gốc lấy từ "Color Tokens" (08/12/2026): dải xanh dương
    lạnh làm chủ đạo, nền xanh rất nhạt, bốn màu ấm để nhấn.
    Mọi cặp chữ/nền đã kiểm tra đạt WCAG AA (>= 4.5:1).
-   Chi tiết: docs/design-tokens.md
    ========================================================= */
 
 :root {
@@ -47,8 +46,7 @@
   --ring: light-dark(rgb(68 118 245 / 0.35), rgb(121 159 255 / 0.45)); /* viền sáng quanh ô nhập khi focus */
 
   /* ---------- Màu nhấn (ấm) ---------- */
-  /* Nền đặc chỉ dùng cho một đến hai thành phần mỗi màn hình để giữ tác dụng thu hút.
-     Vị trí dùng từng màu: docs/design-tokens.md, mục "Vị trí dùng màu nhấn ấm" */
+  /* Nền đặc chỉ dùng cho một đến hai thành phần mỗi màn hình để giữ tác dụng thu hút. */
   --accent: #fab691;                             /* peach: thẻ nổi bật, avatar */
   --accent-2: #ff8da2;                           /* pink: thẻ nổi bật thứ hai, avatar thứ hai */
   --accent-bg: light-dark(#fff1e8, #3a2b26);     /* nền thẻ tô ấm nhạt (peach) */

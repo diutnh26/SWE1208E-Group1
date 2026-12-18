@@ -178,7 +178,7 @@ body {
   }
 }
 
-/* Card board: bo 16px, dải màu chính phía trên như thẻ sản phẩm của monday.com,
+/* Card board: bo 16px, dải màu chính ở cạnh trái,
    hover nhấc lên */
 .board-card {
   position: relative;
@@ -186,9 +186,10 @@ body {
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  /* Cộng thêm 6px của dải màu để nội dung cách dải đúng 24px như hai bên */
-  padding-top: calc(24px + 6px);
-  border: 1px solid var(--border);
+  /* Cộng thêm 6px của dải màu để nội dung cách dải đúng 24px như các cạnh khác */
+  padding-left: calc(24px + 6px);
+  /* Viền cùng màu với dải màu bên trái của từng card */
+  border: 1px solid var(--primary);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 1px 2px var(--shadow-sm);
@@ -201,9 +202,9 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  right: 0;
+  bottom: 0;
   left: 0;
-  height: 6px;
+  width: 6px;
   background: var(--primary);
 }
 
@@ -212,9 +213,10 @@ body {
   transform: translateY(-4px);
 }
 
-/* Board tô ấm: nền nhạt và dải màu đặc phía trên.
+/* Board tô ấm: nền nhạt và dải màu đặc bên trái.
    Chữ giữ màu xanh (đạt AA trên nền ấm nhạt), chỉ dải màu là nền đặc */
 .board-card--accent {
+  border-color: var(--accent);
   background: var(--accent-bg);
 }
 
@@ -223,6 +225,7 @@ body {
 }
 
 .board-card--accent-alt {
+  border-color: var(--accent-2);
   background: var(--accent-2-bg);
 }
 
@@ -284,6 +287,7 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 180px;
+  padding: 24px; /* không có dải màu nên lề đều bốn cạnh */
   border: 2px dashed var(--border-strong);
   background: transparent;
   box-shadow: none;

@@ -2,7 +2,7 @@
 
 Group project for the SWE1208E Front-End Programming course at UEF (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
-> **Status:** Milestone 1 in progress (design and static UI). Progress report on 14/12/2026, final report on 07/01/2027.
+> **Status:** Milestone 1 complete: HTML structure and CSS styling for all 8 pages, with light and dark themes. Next: JavaScript (data layer and interactivity). Final report on 07/01/2027.
 
 ## Overview
 
@@ -29,6 +29,7 @@ The app has three simulated roles:
 - Loading, error and empty states
 - Data persists in localStorage across page reloads
 - Responsive layout for desktop, tablet and mobile
+- Light and dark themes, switched from the header
 
 ### Advanced (planned)
 
@@ -37,16 +38,17 @@ The app has three simulated roles:
 - Statistics page with charts (Chart.js)
 - Undo/redo and keyboard shortcuts
 - Import and export boards as JSON
-- Light and dark themes; custom card colors
+- Custom card colors
 - Simulated collaboration: assign cards to members, show avatars, filter by assignee
 
 ## Tech Stack
 
 - **HTML5** with semantic markup
-- **CSS3** (custom properties, Flexbox, Grid, transitions); Bootstrap 5 where useful
+- **CSS3** (custom properties, `light-dark()` color themes, Flexbox, Grid, transitions); no CSS framework
 - **JavaScript ES6+** (DOM, events, modules); no front-end framework
 - **Data:** JSON seed files loaded with the Fetch API (`async/await`), stored in localStorage
-- **Libraries:** Chart.js (statistics page)
+- **Fonts and icons:** Be Vietnam Pro (Google Fonts), Font Awesome 5
+- **Libraries:** Chart.js for the statistics page (planned)
 - **Tools:** Git and GitHub, Visual Studio Code, Live Server, Prettier
 - **Deployment:** GitHub Pages or Vercel (to be decided)
 
@@ -59,7 +61,7 @@ git clone https://github.com/diutnh26/SWE1208E-Group1.git
 cd SWE1208E-Group1
 ```
 
-Run the site through a local server, because the app loads JSON with `fetch`, which browsers block when a page is opened directly from the file system (`file://`):
+The pages are static HTML and CSS for now, so you can open any `.html` file directly in a browser. From Milestone 2 the app loads JSON with `fetch`, which browsers block for pages opened from the file system (`file://`), so use a local server:
 
 1. Open the folder in Visual Studio Code.
 2. Install the **Live Server** extension.
@@ -69,7 +71,7 @@ Sample accounts for testing will be listed here once the data layer is in place.
 
 ## Project Structure
 
-Current structure. `js/` and `data/` are filled in during Milestone 2.
+Current structure. `js/` (ES modules: data layer, auth, pages) and `data/` (JSON seed data) are added in Milestone 2.
 
 ```text
 SWE1208E-Group1/
@@ -93,19 +95,18 @@ SWE1208E-Group1/
 │       ├── calendar.css
 │       ├── stats.css
 │       └── admin.css
-├── js/                 # ES modules (data layer, auth, pages)
-├── data/               # JSON seed data
 ├── assets/
-│   ├── images/         # logo.svg (logo and favicon)
+│   ├── images/
+│   │   ├── logo.png                  # Logo and favicon
+│   │   └── homepage-illustration.svg # Landing page hero image
 │   └── icons/
-├── docs/
-│   └── design-tokens.md
+│       └── feature1-4.png            # Landing page feature icons
 └── README.md
 ```
 
 ## Documentation
 
-- [Design tokens](docs/design-tokens.md): color variables for light and dark themes, plus the px scales for type, spacing, radius and shadow
+- [Color tokens](css/tokens.css): color variables for light and dark themes, written with `light-dark()`. The theme switch in the header is a CSS-only checkbox (`#toggleBtn`), so it works without JavaScript
 - Wireframes and site map: low-fidelity wireframes for 8 pages, desktop and mobile (link shared within the team)
 
 ## Team Members
@@ -131,28 +132,3 @@ SWE1208E-Group1/
 3. Commit small, focused changes.
 4. Push the branch and open a pull request into `dev`. Another member reviews before merging.
 5. `dev` is merged into `main` at each milestone.
-
-### Commit messages
-
-Use [Conventional Commits](https://www.conventionalcommits.org/):
-
-| Prefix | Use for |
-| --- | --- |
-| `feat:` | A new feature |
-| `fix:` | A bug fix |
-| `style:` | CSS or formatting changes that do not change behavior |
-| `refactor:` | Code changes that neither fix a bug nor add a feature |
-| `docs:` | Documentation |
-| `chore:` | Tooling, configuration, maintenance |
-
-Example: `feat: add task modal with form validation`
-
-### Code style
-
-- Format with Prettier on save; 2-space indentation, UTF-8, LF line endings
-- File and folder names in lowercase, words separated by hyphens
-- Colors come from `css/tokens.css` via `var(--color-...)`; never hard-code a color in page CSS
-- Sizes, spacing and font sizes are written in px, chosen from the scales in `docs/design-tokens.md`
-- Each page loads `tokens.css`, `base.css` and its own file in `css/pages/`. Inside a page file, rules follow the page from top to bottom (main sections, then modals), parents before children, with the section's `@media` rules at the end of that section
-- Shared regions (skip link, header, buttons, footer) live only in `css/base.css`; change them there once for all eight pages
-- HTML comments mark each region with its stylesheet and section number, for example `<!-- 3. Thanh tìm kiếm và lọc: css/pages/boards.css -->`

@@ -203,7 +203,7 @@ a:hover {
 }
 
 /* Điều hướng chính: ẩn trên mobile, hiện từ 1024px.
-   Link dạng viên thuốc: hover có nền nhạt, trang hiện tại nền màu chính nhạt */
+   Hover và focus hiện viền dưới, trang hiện tại là viên thuốc nền màu chính nhạt */
 .main-nav {
   display: none;
   gap: 4px;
@@ -214,23 +214,30 @@ a:hover {
   align-items: center;
   min-height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
+  /* Viền trong suốt giữ sẵn chỗ để chữ không bị xê dịch khi hover */
+  border-block: 2px solid transparent;
   color: var(--text);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
-    color 150ms cubic-bezier(0.2, 0, 0, 1);
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.main-nav__link:hover {
-  background: var(--surface-alt);
+.main-nav__link:hover,
+.main-nav__link:focus-visible {
+  border-bottom-color: var(--primary);
   color: var(--text);
 }
 
+/* Viền dưới thay cho vòng focus; trang hiện tại không có viền nên giữ vòng focus */
+.main-nav__link:not([aria-current="page"]):focus-visible {
+  outline-color: transparent;
+}
+
+/* Trang hiện tại đã có nền riêng nên không hiện thêm viền khi hover, focus */
 .main-nav__link[aria-current="page"] {
-  background: var(--primary-bg);
-  color: var(--primary);
+  border-bottom-color: var(--primary);
+  color: var(--text);
   font-weight: 600;
 }
 
