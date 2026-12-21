@@ -1,6 +1,6 @@
 # SWE1208E - Group 1: Kanban Task Management
 
-Group project for the SWE1208E Front-End Programming course at UEF (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
+Group project for the SWE1208E Front-End Programming course (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
 > **Status:** Milestone 1 complete: HTML structure and CSS styling for all 8 pages, with light and dark themes. Next: JavaScript (data layer and interactivity). Final report on 07/01/2027.
 
@@ -117,18 +117,3 @@ SWE1208E-Group1/
 | Hoàng Minh Hiếu      | 245166650  | Member      |
 | Lê Nguyễn Thư Kỳ     | 245169289  | Member      |
 
-## Contributing
-
-### Branches
-
-- `main`: stable code, deployed to the public site
-- `dev`: integration branch for finished features
-- `feature/<short-name>`: one branch per task, created from `dev` (for example `feature/board-layout`)
-
-### Workflow
-
-1. Update your local `dev`: `git checkout dev` then `git pull`.
-2. Create a feature branch: `git checkout -b feature/<short-name>`.
-3. Commit small, focused changes.
-4. Push the branch and open a pull request into `dev`. Another member reviews before merging.
-5. `dev` is merged into `main` at each milestone.
