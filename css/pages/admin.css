@@ -51,12 +51,22 @@ body {
   }
 }
 
-/* Desktop: khoảng cách dọc gọn hơn để mục đang mở vừa một màn hình.
+/* Desktop: nội dung cao hơn cửa sổ thì vùng main cuộn dọc, header đứng yên
+   (body.app-page trong base.css). Main rộng hết cửa sổ để thanh cuộn nằm sát
+   mép phải; nội dung vẫn rộng tối đa 1192px và thẳng hàng với header.
    Chỉ một mục hiện mỗi lúc (xem phần 4) nên mục nào cũng cách tab 16px */
 @media (min-width: 1024px) {
   .page {
+    max-width: none;
     padding-top: 24px;
     padding-bottom: 24px;
+    padding-left: max(24px, calc(50% - 596px));
+  }
+
+  /* Giữ đúng chiều cao nội dung, không co lại để ép vừa cửa sổ */
+  .page > * {
+    flex-shrink: 0;
+    max-width: 1192px;
   }
 
   .page > * + * {
@@ -148,7 +158,7 @@ body {
   gap: 16px;
 }
 
-/* Thẻ số liệu: bo 16px, dải màu chính phía trên, số lớn đậm */
+/* Thẻ số liệu: bo 16px, viền cùng màu với dải phía trên, số lớn đậm */
 .stat-card {
   position: relative;
   display: flex;
@@ -157,7 +167,7 @@ body {
   padding: 16px;
   /* Cộng 6px của dải màu để nội dung cách dải bằng khoảng đệm hai bên */
   padding-top: calc(16px + 6px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--primary);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 1px 2px var(--shadow-sm);
@@ -176,6 +186,7 @@ body {
 
 /* Thẻ tô ấm: dải màu đặc phía trên và nền nhạt, giống card board nổi bật */
 .stat-card--accent {
+  border-color: var(--accent);
   background: var(--accent-bg);
 }
 
@@ -184,6 +195,7 @@ body {
 }
 
 .stat-card--accent-alt {
+  border-color: var(--accent-2);
   background: var(--accent-2-bg);
 }
 
@@ -523,20 +535,16 @@ body {
   color: var(--text);
 }
 
-/* Desktop: mục đang mở giãn hết chiều cao còn lại của cửa sổ
-   (body.app-page trong base.css). Bảng dài thì cuộn bên trong khung bảng,
-   dòng tiêu đề bảng dính trên cùng; thanh công cụ và phân trang luôn nhìn thấy */
+/* Desktop: bảng hiện đủ mọi dòng và cuộn cùng trang, dòng tiêu đề bảng dính
+   ngay dưới header. Dùng overflow: clip để vẫn bo góc mà khung bảng không
+   thành vùng cuộn riêng (vùng cuộn riêng làm dòng tiêu đề không dính được) */
 @media (min-width: 1024px) {
   .page > .stack {
-    flex: 1 1 auto;
-    min-height: 360px;
     gap: 12px;
   }
 
   .table-wrap {
-    flex: 0 1 auto;
-    min-height: 0;
-    overflow: auto;
+    overflow: clip;
   }
 
   .table th {
