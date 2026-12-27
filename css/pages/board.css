@@ -308,6 +308,7 @@ body {
 
 /* Nút "..." trên dải màu: dùng màu chữ của dải */
 .board-column__header .btn {
+  border-color: currentColor;
   color: inherit;
 }
 
