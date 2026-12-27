@@ -149,8 +149,10 @@
     <!-- ------------------------------------------------------------------------- -->
     <script>
       // Bấm nút tài khoản mẫu -> tự điền email và mật khẩu vào form
-      document.querySelectorAll(".demo-accounts__btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
+      document.querySelectorAll(".demo-accounts__btn").forEach((btn) => 
+      {
+        btn.addEventListener("click", () => 
+        {
           const email = document.getElementById("login-email");
           const password = document.getElementById("login-password");
           email.value = btn.dataset.email;
