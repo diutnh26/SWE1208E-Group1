@@ -12,18 +12,26 @@
     />
     <title>Đăng nhập</title>
     <link rel="icon" href="assets/images/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/pages/login.css" />
     <!--  Add this to HTML head for font awesome    -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet"/>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css"
+      rel="stylesheet"
+    />
   </head>
 
   <!-- =================================================================================== -->
   <!-- ==================================== BODY ========================================= -->
   <!-- =================================================================================== -->
   <body class="auth-page">
-
     <!-- ------------------------------------------------------------------------- -->
     <!-- Header: định dạng trong css/base.css – Sử dụng chung cho toàn bộ các page -->
     <!-- ------------------------------------------------------------------------- -->
@@ -31,7 +39,9 @@
       <!-- Logo -->
       <a class="logo" href="index.html">
         <img src="assets/images/logo.png" alt="" width="65" height="65" />
-        <span class="logo__text">next<strong class="logo__accent">UP</strong></span>
+        <span class="logo__text"
+          >next<strong class="logo__accent">UP</strong></span
+        >
       </a>
       <!-- Nút hành động -->
       <div class="site-header__actions">
@@ -115,7 +125,9 @@
         </button>
         <div class="demo-accounts">
           <strong>Tài khoản mẫu</strong>
-          <span class="demo-accounts__hint">Bấm để tự điền email và mật khẩu</span>
+          <span class="demo-accounts__hint"
+            >Bấm để tự điền email và mật khẩu</span
+          >
           <div class="demo-accounts__list">
             <button
               class="btn demo-accounts__btn"
@@ -149,10 +161,8 @@
     <!-- ------------------------------------------------------------------------- -->
     <script>
       // Bấm nút tài khoản mẫu -> tự điền email và mật khẩu vào form
-      document.querySelectorAll(".demo-accounts__btn").forEach((btn) => 
-      {
-        btn.addEventListener("click", () => 
-        {
+      document.querySelectorAll(".demo-accounts__btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
           const email = document.getElementById("login-email");
           const password = document.getElementById("login-password");
           email.value = btn.dataset.email;
