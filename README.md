@@ -45,17 +45,18 @@ The app has three simulated roles:
 
 ## Milestone 2 Progress
 
-| Module                                 | Purpose                                          | Owner  | Status      |
-| -------------------------------------- | ------------------------------------------------ | ------ | ----------- |
-| `js/core/storage.js`                   | Seed data from JSON, read and write localStorage | Tình   | Done        |
-| `js/core/ui.js`                        | Loading, error and empty states; toast messages  | Tình   | Done        |
-| `js/core/theme.js`                     | Remember the light or dark theme across pages    | Tình   | Done        |
-| `js/features/admin.js`                 | User management, search, pagination, all boards  | Tình   | Done        |
-| `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Next        |
-| `js/features/board.js`                 | Render board, task CRUD, drag and drop           | Hiếu   | Next        |
-| `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Planned     |
-| `js/features/calendar.js`, `stats.js`  | Calendar view; charts with Chart.js              | Tình   | Planned     |
-| `js/features/history.js`, `io.js`      | Undo and redo; JSON import and export            | Hiếu   | Planned     |
+| Module                                 | Purpose                                          | Owner  | Status  |
+| -------------------------------------- | ------------------------------------------------ | ------ | ------- |
+| `js/core/storage.js`                   | Seed data from JSON, read and write localStorage | Tình   | Done    |
+| `js/core/ui.js`                        | Loading, error and empty states; toast messages  | Tình   | Done    |
+| `js/core/theme.js`                     | Remember the light or dark theme across pages    | Tình   | Done    |
+| `js/features/admin.js`                 | User management, search, pagination, all boards  | Tình   | Done    |
+| `js/features/calendar.js`              | Month grid by due date, overdue tasks, filter    | Tình   | Done    |
+| `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Next    |
+| `js/features/board.js`                 | Render board, task CRUD, drag and drop           | Hiếu   | Next    |
+| `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Planned |
+| `js/features/stats.js`                 | Charts with Chart.js                             | Tình   | Next    |
+| `js/features/history.js`, `io.js`      | Undo and redo; JSON import and export            | Hiếu   | Planned |
 
 ## Tech Stack
 
@@ -141,9 +142,11 @@ SWE1208E-Group1/
 │   ├── core/           # Shared modules imported by every feature
 │   │   ├── storage.js  # The only module that reads and writes data
 │   │   ├── ui.js       # Loading, error and empty states, toasts
-│   │   └── theme.js    # Remembers the light or dark theme
+│   │   ├── theme.js    # Remembers the light or dark theme
+│   │   └── utils.js    # Dates, text helpers, done and overdue tasks
 │   └── features/       # One module per page or feature
-│       └── admin.js
+│       ├── admin.js
+│       └── calendar.js
 └── README.md
 ```
 
