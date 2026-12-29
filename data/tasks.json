@@ -5,7 +5,7 @@
     "columnId": "c1",
     "title": "Thiết kế trang đăng nhập",
     "description": "Form email, mật khẩu và tài khoản mẫu",
-    "dueDate": "2026-12-04",
+    "dueDate": "2027-01-05",
     "priority": "high",
     "labelIds": [
       "l-design"
@@ -24,7 +24,7 @@
     "columnId": "c1",
     "title": "Viết Chương 1",
     "description": "Giới thiệu, mục tiêu, phạm vi và ý nghĩa của dự án",
-    "dueDate": "2026-12-06",
+    "dueDate": "2027-01-08",
     "priority": "medium",
     "labelIds": [
       "l-report"
@@ -56,7 +56,7 @@
     "columnId": "c1",
     "title": "Module storage.js",
     "description": "Đọc JSON mẫu bằng fetch, đọc và ghi localStorage",
-    "dueDate": "2026-12-17",
+    "dueDate": "2027-01-09",
     "priority": "high",
     "labelIds": [
       "l-code"
@@ -74,7 +74,7 @@
     "columnId": "c1",
     "title": "Kéo thả task",
     "description": "HTML5 Drag and Drop API, kèm nút chuyển dự phòng",
-    "dueDate": "2026-12-24",
+    "dueDate": "2027-01-12",
     "priority": "medium",
     "labelIds": [
       "l-code"
@@ -92,7 +92,7 @@
     "columnId": "c2",
     "title": "Dựng layout trang board",
     "description": "Dựng bố cục ba cột To do, In progress, Done bằng Flexbox; card task theo design tokens; cuộn ngang trên mobile.",
-    "dueDate": "2026-12-10",
+    "dueDate": "2027-01-07",
     "priority": "medium",
     "labelIds": [
       "l-code",
@@ -111,7 +111,7 @@
     "columnId": "c2",
     "title": "Viết CSS cho component nút",
     "description": "",
-    "dueDate": "2026-12-08",
+    "dueDate": "2027-01-10",
     "priority": "low",
     "labelIds": [
       "l-css"
@@ -129,7 +129,7 @@
     "columnId": "c3",
     "title": "Phân tích yêu cầu",
     "description": "",
-    "dueDate": "2026-12-02",
+    "dueDate": "2026-12-21",
     "priority": "medium",
     "labelIds": [],
     "assigneeIds": [
@@ -147,7 +147,7 @@
     "columnId": "c3",
     "title": "Khung HTML 8 trang",
     "description": "",
-    "dueDate": "2026-12-06",
+    "dueDate": "2026-12-23",
     "priority": "medium",
     "labelIds": [
       "l-code"
@@ -167,7 +167,7 @@
     "columnId": "c3",
     "title": "Layout trang lịch",
     "description": "",
-    "dueDate": "2026-12-10",
+    "dueDate": "2026-12-26",
     "priority": "medium",
     "labelIds": [
       "l-css"
@@ -185,7 +185,7 @@
     "columnId": "c3",
     "title": "Trang đăng nhập",
     "description": "",
-    "dueDate": "2026-12-10",
+    "dueDate": "2026-12-26",
     "priority": "medium",
     "labelIds": [
       "l-code"
@@ -203,7 +203,7 @@
     "columnId": "c3",
     "title": "Deploy và Lighthouse",
     "description": "",
-    "dueDate": "2026-12-12",
+    "dueDate": "2026-12-28",
     "priority": "low",
     "labelIds": [
       "l-code"
@@ -221,7 +221,7 @@
     "columnId": "c4",
     "title": "Danh mục hình và bảng",
     "description": "",
-    "dueDate": "2026-12-13",
+    "dueDate": "2026-12-28",
     "priority": "low",
     "labelIds": [
       "l-report"
@@ -239,7 +239,7 @@
     "columnId": "c4",
     "title": "Tài liệu tham khảo APA",
     "description": "",
-    "dueDate": "2026-12-13",
+    "dueDate": "2027-01-12",
     "priority": "low",
     "labelIds": [
       "l-report"
@@ -257,7 +257,7 @@
     "columnId": "c5",
     "title": "Chương 3: Thiết kế hệ thống",
     "description": "",
-    "dueDate": "2026-12-12",
+    "dueDate": "2027-01-09",
     "priority": "high",
     "labelIds": [
       "l-report",
@@ -276,7 +276,7 @@
     "columnId": "c5",
     "title": "Bảng phân công",
     "description": "",
-    "dueDate": "2026-12-12",
+    "dueDate": "2027-01-08",
     "priority": "medium",
     "labelIds": [
       "l-report"
@@ -294,7 +294,7 @@
     "columnId": "c5",
     "title": "Slide báo cáo tiến độ",
     "description": "",
-    "dueDate": "2026-12-13",
+    "dueDate": "2027-01-10",
     "priority": "medium",
     "labelIds": [
       "l-design"
@@ -312,7 +312,7 @@
     "columnId": "c6",
     "title": "Chương 2: Công nghệ và yêu cầu",
     "description": "",
-    "dueDate": "2026-12-12",
+    "dueDate": "2027-01-06",
     "priority": "medium",
     "labelIds": [
       "l-report"
@@ -330,7 +330,7 @@
     "columnId": "c7",
     "title": "Chương 1: Giới thiệu",
     "description": "",
-    "dueDate": "2026-12-06",
+    "dueDate": "2026-12-20",
     "priority": "medium",
     "labelIds": [
       "l-report"
@@ -348,7 +348,7 @@
     "columnId": "c7",
     "title": "Trang bìa và mục lục",
     "description": "",
-    "dueDate": "2026-12-05",
+    "dueDate": "2026-12-19",
     "priority": "low",
     "labelIds": [
       "l-report"
@@ -366,7 +366,7 @@
     "columnId": "c8",
     "title": "Ôn tập trước vấn đáp",
     "description": "",
-    "dueDate": "2026-12-28",
+    "dueDate": "2027-01-08",
     "priority": "high",
     "labelIds": [],
     "assigneeIds": [
@@ -382,7 +382,7 @@
     "columnId": "c10",
     "title": "Làm Lab 3: Advanced HTML5 Forms",
     "description": "",
-    "dueDate": "2026-11-30",
+    "dueDate": "2026-12-15",
     "priority": "medium",
     "labelIds": [
       "l-code"
@@ -400,7 +400,7 @@
     "columnId": "c10",
     "title": "Làm Lab 4: CSS3 Fundamentals",
     "description": "",
-    "dueDate": "2026-12-03",
+    "dueDate": "2026-12-18",
     "priority": "medium",
     "labelIds": [
       "l-css"
@@ -418,7 +418,7 @@
     "columnId": "c10",
     "title": "Làm Lab 5: Flexbox và Grid",
     "description": "",
-    "dueDate": "2026-12-07",
+    "dueDate": "2026-12-22",
     "priority": "medium",
     "labelIds": [
       "l-css"
