@@ -473,6 +473,14 @@ body {
 }
 
 /* Nút thao tác trong bảng */
+/* Dòng thông báo khi tìm kiếm, lọc không có kết quả.
+   Thêm td để thắng quy tắc .table td (padding, căn trái) */
+.table td.table__empty {
+  padding: 32px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
 .table__actions {
   display: flex;
   justify-content: flex-end;
@@ -520,6 +528,20 @@ body {
   border-color: var(--primary);
   background: var(--surface-alt);
   color: var(--text);
+}
+
+/* admin.js dựng ô số trang bằng <button>: bỏ nền mặc định của nút */
+button.pagination__link {
+  background: transparent;
+}
+
+/* Trang trước, trang sau khi đang ở trang đầu hoặc cuối */
+.pagination__link:disabled {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 /* Desktop: bảng hiện đủ mọi dòng và cuộn cùng trang, dòng tiêu đề bảng dính

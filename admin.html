@@ -12,6 +12,12 @@
     />
     <title>Quản trị</title>
     <link rel="icon" href="assets/images/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@160..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/pages/admin.css" />
@@ -171,17 +177,17 @@
             Lọc theo vai trò
           </label>
           <select class="input" id="user-role">
-            <option>Vai trò: tất cả</option>
-            <option>Member</option>
-            <option>Admin</option>
+            <option value="all">Vai trò: tất cả</option>
+            <option value="member">Member</option>
+            <option value="admin">Admin</option>
           </select>
           <label class="visually-hidden" for="user-sort">
             Sắp xếp người dùng
           </label>
           <select class="input" id="user-sort">
-            <option>Mới tạo gần đây</option>
-            <option>Tên A đến Z</option>
-            <option>Nhiều board nhất</option>
+            <option value="newest">Mới tạo gần đây</option>
+            <option value="name">Tên A đến Z</option>
+            <option value="boards">Nhiều board nhất</option>
           </select>
         </form>
 
@@ -582,15 +588,15 @@
           <div class="field">
             <label class="field__label" for="user-role-select">Vai trò</label>
             <select class="input" id="user-role-select">
-              <option>Member</option>
-              <option>Admin</option>
+              <option value="member">Member</option>
+              <option value="admin">Admin</option>
             </select>
           </div>
           <div class="field">
             <label class="field__label" for="user-status">Trạng thái</label>
             <select class="input" id="user-status">
-              <option>Hoạt động</option>
-              <option>Tạm khóa</option>
+              <option value="active">Hoạt động</option>
+              <option value="locked">Tạm khóa</option>
             </select>
           </div>
         </div>
@@ -623,6 +629,8 @@
         </div>
       </div>
     </div>
+    <!-- Dữ liệu trang quản trị: js/features/admin.js -->
+    <script type="module" src="js/features/admin.js"></script>
     <!-- Nhớ lựa chọn giao diện sáng/tối giữa các trang: js/core/theme.js -->
     <script type="module" src="js/core/theme.js"></script>
   </body>
