@@ -43,6 +43,13 @@ ol[class] {
   list-style: none;
 }
 
+/* Thuộc tính hidden luôn ẩn phần tử, kể cả khi class của nó có display
+   (ví dụ .calendar__event có display: block). JavaScript dùng hidden để
+   ẩn, hiện phần tử, nên quy tắc này cần thắng mọi khai báo display khác */
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
