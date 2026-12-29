@@ -5,7 +5,7 @@
    - FR-32 (CRUD người dùng mẫu)
    - FR-33 (tìm kiếm, lọc, sắp xếp, phân trang danh sách người dùng)
 
-   1. Trạng thái trang và hàm tiện ích
+   1. Trạng thái trang (hàm tiện ích nằm trong js/core/utils.js)
    2. Thẻ số liệu tổng quan
    3. Bảng người dùng: lọc, sắp xếp, phân trang
    4. Bảng tất cả board
@@ -20,9 +20,19 @@
 
 import * as storage from "../core/storage.js";
 import { el, loadPage, toast } from "../core/ui.js";
+import {
+  doneColumnIds,
+  formatDate,
+  initials,
+  isOverdue,
+  normalize,
+  shortName,
+  toIso,
+  todayIso,
+} from "../core/utils.js";
 
 /* ---------------------------------------------------------
-   1. Trạng thái trang và hàm tiện ích
+   1. Trạng thái trang (hàm tiện ích nằm trong js/core/utils.js)
    --------------------------------------------------------- */
 
 const PAGE_SIZE = 5;
@@ -42,60 +52,6 @@ const $ = (selector) => document.querySelector(selector);
 const ROLE_LABEL = { admin: "Admin", member: "Member" };
 const STATUS_LABEL = { active: "Hoạt động", locked: "Tạm khóa" };
 
-// "2026-11-20" -> "20/11/2026"
-function formatDate(iso) {
-  if (!iso) return "";
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
-
-// Ngày hôm nay dạng "YYYY-MM-DD" theo giờ máy, để so với dueDate
-function todayIso() {
-  const now = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
-// Bỏ dấu tiếng Việt để tìm "dieu tinh" vẫn ra "Diệu Tình"
-function normalize(text) {
-  return text
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .toLowerCase()
-    .trim();
-}
-
-// Hai chữ cái đầu của hai từ cuối: "Hoàng Minh Hiếu" -> "MH"
-function initials(name) {
-  const words = name.trim().split(/\s+/).slice(-2);
-  return words
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
-}
-
-// Tên ngắn gồm hai từ cuối: "Nguyễn Thị Diệu Tình" -> "Diệu Tình"
-function shortName(name) {
-  return name.trim().split(/\s+/).slice(-2).join(" ");
-}
-
-/**
- * Một task được tính là hoàn thành khi nằm ở cột cuối của board
- * (cột có order lớn nhất, thường là "Done").
- */
-function doneColumnIds() {
-  const lastByBoard = new Map();
-  for (const column of storage.getAll("columns")) {
-    const current = lastByBoard.get(column.boardId);
-    if (!current || column.order > current.order) {
-      lastByBoard.set(column.boardId, column);
-    }
-  }
-  return new Set([...lastByBoard.values()].map((column) => column.id));
-}
-
 /* ---------------------------------------------------------
    2. Thẻ số liệu tổng quan
    Bốn thẻ theo thứ tự trong HTML: người dùng, board, task, quá hạn
@@ -109,17 +65,13 @@ function renderStats() {
   const today = todayIso();
 
   const admins = users.filter((u) => u.role === "admin").length;
-  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  const weekAgo = toIso(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
   const recentBoards = boards.filter((b) => b.updatedAt >= weekAgo).length;
   const doneTasks = tasks.filter((t) => done.has(t.columnId)).length;
   const percent = tasks.length
     ? Math.round((doneTasks / tasks.length) * 100)
     : 0;
-  const overdue = tasks.filter(
-    (t) => t.dueDate && t.dueDate < today && !done.has(t.columnId),
-  ).length;
+  const overdue = tasks.filter((t) => isOverdue(t, done, today)).length;
 
   const cards = document.querySelectorAll(".stat-card");
   const fill = (card, value, note) => {
