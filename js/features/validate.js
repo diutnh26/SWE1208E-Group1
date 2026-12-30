@@ -82,3 +82,9 @@ export function validateLogin({ email, password }) {
 
   return errors;
 }
+
+export function matchesText(value, keyword) {
+  const query = normalize(keyword);
+
+  return !query || normalize(String(value ?? "")).includes(query);
+}
