@@ -1,0 +1,56 @@
+[
+  {
+    "id": "u1",
+    "name": "Quản trị viên",
+    "email": "admin@demo.com",
+    "password": "demo1234",
+    "role": "admin",
+    "status": "active",
+    "createdAt": "2026-11-20"
+  },
+  {
+    "id": "u2",
+    "name": "Nguyễn Thị Diệu Tình",
+    "email": "member@demo.com",
+    "password": "demo1234",
+    "role": "member",
+    "status": "active",
+    "createdAt": "2026-11-21"
+  },
+  {
+    "id": "u3",
+    "name": "Hoàng Minh Hiếu",
+    "email": "hieu@demo.com",
+    "password": "demo1234",
+    "role": "member",
+    "status": "active",
+    "createdAt": "2026-11-21"
+  },
+  {
+    "id": "u4",
+    "name": "Lê Nguyễn Thư Kỳ",
+    "email": "ky@demo.com",
+    "password": "demo1234",
+    "role": "member",
+    "status": "active",
+    "createdAt": "2026-11-22"
+  },
+  {
+    "id": "u5",
+    "name": "Trần Văn An",
+    "email": "an@demo.com",
+    "password": "demo1234",
+    "role": "member",
+    "status": "locked",
+    "createdAt": "2026-11-25"
+  },
+  {
+    "id": "u6",
+    "name": "Phạm Thu Hà",
+    "email": "ha@demo.com",
+    "password": "demo1234",
+    "role": "member",
+    "status": "active",
+    "createdAt": "2026-11-28"
+  }
+]

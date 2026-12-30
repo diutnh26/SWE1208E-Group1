@@ -1,0 +1,26 @@
+[
+  {
+    "id": "b1",
+    "ownerId": "u2",
+    "title": "Đồ án Front-End",
+    "accent": "accent",
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "b2",
+    "ownerId": "u3",
+    "title": "Báo cáo tiến độ",
+    "accent": "accent-alt",
+    "createdAt": "2026-12-01",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "b3",
+    "ownerId": "u4",
+    "title": "Việc cá nhân",
+    "accent": "default",
+    "createdAt": "2026-11-28",
+    "updatedAt": "2026-12-27"
+  }
+]

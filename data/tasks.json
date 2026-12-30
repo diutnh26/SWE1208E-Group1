@@ -1,0 +1,449 @@
+[
+  {
+    "id": "t1",
+    "boardId": "b1",
+    "columnId": "c1",
+    "title": "Thiết kế trang đăng nhập",
+    "description": "Form email, mật khẩu và tài khoản mẫu",
+    "dueDate": "2027-01-05",
+    "priority": "high",
+    "labelIds": [
+      "l-design"
+    ],
+    "assigneeIds": [
+      "u2",
+      "u4"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t2",
+    "boardId": "b1",
+    "columnId": "c1",
+    "title": "Viết Chương 1",
+    "description": "Giới thiệu, mục tiêu, phạm vi và ý nghĩa của dự án",
+    "dueDate": "2027-01-08",
+    "priority": "medium",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t3",
+    "boardId": "b1",
+    "columnId": "c1",
+    "title": "Chuẩn bị slide tiến độ",
+    "description": "",
+    "dueDate": null,
+    "priority": "medium",
+    "labelIds": [],
+    "assigneeIds": [],
+    "color": "teal",
+    "order": 2,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t4",
+    "boardId": "b1",
+    "columnId": "c1",
+    "title": "Module storage.js",
+    "description": "Đọc JSON mẫu bằng fetch, đọc và ghi localStorage",
+    "dueDate": "2027-01-09",
+    "priority": "high",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u2"
+    ],
+    "color": "default",
+    "order": 3,
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "t5",
+    "boardId": "b1",
+    "columnId": "c1",
+    "title": "Kéo thả task",
+    "description": "HTML5 Drag and Drop API, kèm nút chuyển dự phòng",
+    "dueDate": "2027-01-12",
+    "priority": "medium",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 4,
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "t6",
+    "boardId": "b1",
+    "columnId": "c2",
+    "title": "Dựng layout trang board",
+    "description": "Dựng bố cục ba cột To do, In progress, Done bằng Flexbox; card task theo design tokens; cuộn ngang trên mobile.",
+    "dueDate": "2027-01-07",
+    "priority": "medium",
+    "labelIds": [
+      "l-code",
+      "l-css"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t7",
+    "boardId": "b1",
+    "columnId": "c2",
+    "title": "Viết CSS cho component nút",
+    "description": "",
+    "dueDate": "2027-01-10",
+    "priority": "low",
+    "labelIds": [
+      "l-css"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t8",
+    "boardId": "b1",
+    "columnId": "c3",
+    "title": "Phân tích yêu cầu",
+    "description": "",
+    "dueDate": "2026-12-21",
+    "priority": "medium",
+    "labelIds": [],
+    "assigneeIds": [
+      "u2",
+      "u3",
+      "u4"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t9",
+    "boardId": "b1",
+    "columnId": "c3",
+    "title": "Khung HTML 8 trang",
+    "description": "",
+    "dueDate": "2026-12-23",
+    "priority": "medium",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u2",
+      "u3",
+      "u4"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t10",
+    "boardId": "b1",
+    "columnId": "c3",
+    "title": "Layout trang lịch",
+    "description": "",
+    "dueDate": "2026-12-26",
+    "priority": "medium",
+    "labelIds": [
+      "l-css"
+    ],
+    "assigneeIds": [
+      "u2"
+    ],
+    "color": "default",
+    "order": 2,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t11",
+    "boardId": "b1",
+    "columnId": "c3",
+    "title": "Trang đăng nhập",
+    "description": "",
+    "dueDate": "2026-12-26",
+    "priority": "medium",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 3,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t12",
+    "boardId": "b1",
+    "columnId": "c3",
+    "title": "Deploy và Lighthouse",
+    "description": "",
+    "dueDate": "2026-12-28",
+    "priority": "low",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u2"
+    ],
+    "color": "default",
+    "order": 4,
+    "createdAt": "2026-11-30"
+  },
+  {
+    "id": "t13",
+    "boardId": "b2",
+    "columnId": "c4",
+    "title": "Danh mục hình và bảng",
+    "description": "",
+    "dueDate": "2026-12-28",
+    "priority": "low",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t14",
+    "boardId": "b2",
+    "columnId": "c4",
+    "title": "Tài liệu tham khảo APA",
+    "description": "",
+    "dueDate": "2027-01-12",
+    "priority": "low",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t15",
+    "boardId": "b2",
+    "columnId": "c5",
+    "title": "Chương 3: Thiết kế hệ thống",
+    "description": "",
+    "dueDate": "2027-01-09",
+    "priority": "high",
+    "labelIds": [
+      "l-report",
+      "l-design"
+    ],
+    "assigneeIds": [
+      "u2"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t16",
+    "boardId": "b2",
+    "columnId": "c5",
+    "title": "Bảng phân công",
+    "description": "",
+    "dueDate": "2027-01-08",
+    "priority": "medium",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u2"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t17",
+    "boardId": "b2",
+    "columnId": "c5",
+    "title": "Slide báo cáo tiến độ",
+    "description": "",
+    "dueDate": "2027-01-10",
+    "priority": "medium",
+    "labelIds": [
+      "l-design"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 2,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t18",
+    "boardId": "b2",
+    "columnId": "c6",
+    "title": "Chương 2: Công nghệ và yêu cầu",
+    "description": "",
+    "dueDate": "2027-01-06",
+    "priority": "medium",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t19",
+    "boardId": "b2",
+    "columnId": "c7",
+    "title": "Chương 1: Giới thiệu",
+    "description": "",
+    "dueDate": "2026-12-20",
+    "priority": "medium",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t20",
+    "boardId": "b2",
+    "columnId": "c7",
+    "title": "Trang bìa và mục lục",
+    "description": "",
+    "dueDate": "2026-12-19",
+    "priority": "low",
+    "labelIds": [
+      "l-report"
+    ],
+    "assigneeIds": [
+      "u3"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-12-01"
+  },
+  {
+    "id": "t21",
+    "boardId": "b3",
+    "columnId": "c8",
+    "title": "Ôn tập trước vấn đáp",
+    "description": "",
+    "dueDate": "2027-01-08",
+    "priority": "high",
+    "labelIds": [],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "t22",
+    "boardId": "b3",
+    "columnId": "c10",
+    "title": "Làm Lab 3: Advanced HTML5 Forms",
+    "description": "",
+    "dueDate": "2026-12-15",
+    "priority": "medium",
+    "labelIds": [
+      "l-code"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 0,
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "t23",
+    "boardId": "b3",
+    "columnId": "c10",
+    "title": "Làm Lab 4: CSS3 Fundamentals",
+    "description": "",
+    "dueDate": "2026-12-18",
+    "priority": "medium",
+    "labelIds": [
+      "l-css"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 1,
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "t24",
+    "boardId": "b3",
+    "columnId": "c10",
+    "title": "Làm Lab 5: Flexbox và Grid",
+    "description": "",
+    "dueDate": "2026-12-22",
+    "priority": "medium",
+    "labelIds": [
+      "l-css"
+    ],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 2,
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "t25",
+    "boardId": "b3",
+    "columnId": "c10",
+    "title": "Đọc tài liệu CSS Grid trên MDN",
+    "description": "",
+    "dueDate": null,
+    "priority": "low",
+    "labelIds": [],
+    "assigneeIds": [
+      "u4"
+    ],
+    "color": "default",
+    "order": 3,
+    "createdAt": "2026-11-28"
+  }
+]
