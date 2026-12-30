@@ -65,3 +65,20 @@ export function validateRegistration({ name, email, password, confirm }) {
 
   return errors;
 }
+
+export function validateLogin({ email, password }) {
+  const errors = [];
+
+  const emailError = validateEmail(email);
+
+  if (emailError) errors.push({ field: "email", message: emailError });
+
+  if (!String(password ?? "")) {
+    errors.push({
+      field: "password",
+      message: "Vui lòng nhập mật khẩu.",
+    });
+  }
+
+  return errors;
+}
