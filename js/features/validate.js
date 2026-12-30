@@ -49,3 +49,19 @@ export function validateConfirmPassword(password, confirmation) {
     : "Mật khẩu xác nhận không khớp.";
 }
 
+export function validateRegistration({ name, email, password, confirm }) {
+  const errors = [];
+
+  const checks = [
+    ["name", validateName(name)],
+    ["email", validateEmail(email)],
+    ["password", validatePassword(password)],
+    ["confirm", validateConfirmPassword(password, confirm)],
+  ];
+
+  for (const [field, message] of checks) {
+    if (message) errors.push({ field, message });
+  }
+
+  return errors;
+}
