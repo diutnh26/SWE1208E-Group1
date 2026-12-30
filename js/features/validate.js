@@ -42,3 +42,10 @@ export function validatePassword(value) {
 
   return "";
 }
+
+export function validateConfirmPassword(password, confirmation) {
+  return String(password ?? "") === String(confirmation ?? "")
+    ? ""
+    : "Mật khẩu xác nhận không khớp.";
+}
+
