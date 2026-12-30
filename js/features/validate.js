@@ -20,3 +20,25 @@ export function validateName(value) {
 
   return "";
 }
+
+export function validatePassword(value) {
+  const password = String(value ?? "");
+
+  if (password.length < 8) return "Mật khẩu phải có ít nhất 8 ký tự.";
+
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    return "Mật khẩu phải có cả chữ và số.";
+  }
+
+  return "";
+}export function validatePassword(value) {
+  const password = String(value ?? "");
+
+  if (password.length < 8) return "Mật khẩu phải có ít nhất 8 ký tự.";
+
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    return "Mật khẩu phải có cả chữ và số.";
+  }
+
+  return "";
+}
