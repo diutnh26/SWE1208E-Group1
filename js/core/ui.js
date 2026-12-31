@@ -221,6 +221,30 @@ export function toast(message, { type = "info", duration = 3000 } = {}) {
   return item;
 }
 
+// Toast hiện ngay trước khi chuyển trang sẽ mất cùng trang cũ. Hàm này giữ
+// thông báo trong sessionStorage để trang kế tiếp hiện, ví dụ:
+//   toastNextPage("Đã đăng xuất.", { type: "success" });
+//   location.href = "index.html";
+const NEXT_TOAST_KEY = "nextup.toast";
+
+export function toastNextPage(message, options = {}) {
+  sessionStorage.setItem(NEXT_TOAST_KEY, JSON.stringify({ message, options }));
+}
+
+function showPendingToast() {
+  const raw = sessionStorage.getItem(NEXT_TOAST_KEY);
+  if (!raw) return;
+  sessionStorage.removeItem(NEXT_TOAST_KEY);
+  try {
+    const { message, options } = JSON.parse(raw);
+    toast(message, options);
+  } catch {
+    // Nội dung hỏng: bỏ qua, chỉ là một thông báo
+  }
+}
+
+showPendingToast();
+
 /* ---------------------------------------------------------
    4. Nạp trang: gom đủ ba trạng thái vào một lời gọi
    --------------------------------------------------------- */
