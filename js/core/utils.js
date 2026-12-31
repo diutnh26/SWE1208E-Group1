@@ -5,11 +5,12 @@
    1. Ngày tháng
    2. Chữ: bỏ dấu, tên ngắn, chữ viết tắt
    3. Trạng thái task: hoàn thành, quá hạn
+   4. Quyền xem: board người dùng được thấy
 
-   Các hàm ở mục 1 và 2 không đọc dữ liệu; mục 3 đọc qua storage.js.
+   Các hàm ở mục 1 và 2 không đọc dữ liệu; mục 3 và 4 đọc qua storage.js.
    ========================================================= */
 
-import { getAll } from "./storage.js";
+import { getAll, getSession } from "./storage.js";
 
 /* ---------------------------------------------------------
    1. Ngày tháng
@@ -89,4 +90,18 @@ export function isOverdue(task, doneColumns, today = todayIso()) {
   return Boolean(
     task.dueDate && task.dueDate < today && !doneColumns.has(task.columnId),
   );
+}
+
+/* ---------------------------------------------------------
+   4. Quyền xem
+   --------------------------------------------------------- */
+
+// Admin và người chưa đăng nhập (trước khi có auth.js) thấy mọi board;
+// Member chỉ thấy board mình sở hữu
+export function visibleBoards() {
+  const session = getSession();
+  const boards = getAll("boards");
+  return session?.role === "member"
+    ? boards.filter((board) => board.ownerId === session.userId)
+    : boards;
 }

@@ -251,14 +251,22 @@ body {
   font-weight: 600;
 }
 
-/* Khung biểu đồ */
+/* Trạng thái đang tải, lỗi, rỗng (js/core/ui.js) chiếm cả hàng */
+.chart-grid > .ui-state {
+  grid-column: 1 / -1;
+}
+
+/* Khung biểu đồ. position: relative và chiều cao cố định để Chart.js
+   đo khung rồi co giãn canvas theo */
 .chart-placeholder {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   /* Giãn hết phần còn lại của panel để ba khung trong một hàng cao bằng nhau */
   flex: 1 1 auto;
-  min-height: 240px;
+  min-width: 0;
+  height: 260px;
   padding: 16px;
   border-radius: 12px;
   background: var(--surface-alt);
@@ -294,6 +302,7 @@ body {
   }
 
   .chart-placeholder {
+    height: auto;
     min-height: 0;
     overflow: hidden;
   }

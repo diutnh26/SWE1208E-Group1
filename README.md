@@ -52,11 +52,11 @@ The app has three simulated roles:
 | `js/core/theme.js`                     | Remember the light or dark theme across pages    | Tình   | Done    |
 | `js/features/admin.js`                 | User management, search, pagination, all boards  | Tình   | Done    |
 | `js/features/calendar.js`              | Month grid by due date, overdue tasks, filter    | Tình   | Done    |
+| `js/features/stats.js`                 | Totals and three charts with Chart.js            | Tình   | Done    |
 | `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Next    |
 | `js/features/board.js`                 | Render board, task CRUD, drag and drop           | Hiếu   | Next    |
 | `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Planned |
-| `js/features/stats.js`                 | Charts with Chart.js                             | Tình   | Next    |
-| `js/features/history.js`, `io.js`      | Undo and redo; JSON import and export            | Hiếu   | Planned |
+| `js/features/history.js`, `io.js`      | Undo and redo; JSON import and export            | Tình   | Planned |
 
 ## Tech Stack
 
@@ -65,7 +65,7 @@ The app has three simulated roles:
 - **JavaScript ES6+** (DOM, events, modules); no front-end framework
 - **Data:** JSON seed files loaded with the Fetch API (`async/await`), stored in localStorage
 - **Fonts and icons:** Readex Pro (Google Fonts, variable weight 160 to 700), Font Awesome 5 (cdnjs)
-- **Libraries:** Chart.js for the statistics page (planned)
+- **Libraries:** Chart.js 4.6.4 (CDN) for the statistics page
 - **Tools:** Git and GitHub, Visual Studio Code, Live Server, Prettier
 - **Deployment:** GitHub Pages, served from the `main` branch
 
@@ -146,7 +146,8 @@ SWE1208E-Group1/
 │   │   └── utils.js    # Dates, text helpers, done and overdue tasks
 │   └── features/       # One module per page or feature
 │       ├── admin.js
-│       └── calendar.js
+│       ├── calendar.js
+│       └── stats.js
 └── README.md
 ```
 

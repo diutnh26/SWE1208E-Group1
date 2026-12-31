@@ -12,7 +12,13 @@
 
 import * as storage from "../core/storage.js";
 import { el, loadPage } from "../core/ui.js";
-import { doneColumnIds, isOverdue, toIso, todayIso } from "../core/utils.js";
+import {
+  doneColumnIds,
+  isOverdue,
+  toIso,
+  todayIso,
+  visibleBoards,
+} from "../core/utils.js";
 
 /* ---------------------------------------------------------
    1. Trạng thái trang
@@ -51,18 +57,8 @@ function writeState() {
 }
 
 /* ---------------------------------------------------------
-   2. Board được xem
-   Admin và người chưa đăng nhập (trước khi có auth.js) thấy mọi board;
-   Member chỉ thấy board mình sở hữu
+   2. Board được xem (visibleBoards trong js/core/utils.js)
    --------------------------------------------------------- */
-
-function visibleBoards() {
-  const session = storage.getSession();
-  const boards = storage.getAll("boards");
-  return session?.role === "member"
-    ? boards.filter((board) => board.ownerId === session.userId)
-    : boards;
-}
 
 function renderBoardOptions(boards) {
   const select = $("#cal-board");

@@ -111,33 +111,31 @@
         <h1 class="page-header__title">Thống kê</h1>
         <label class="visually-hidden" for="stats-board">Chọn board</label>
         <select class="input" id="stats-board">
-          <option>Board: tất cả</option>
-          <option>Đồ án Front-End</option>
-          <option>Báo cáo tiến độ</option>
+          <option value="all">Board: tất cả</option>
         </select>
       </div>
       <!-- 3. Các ô chỉ số: css/pages/stats.css -->
       <section class="kpi-grid" aria-label="Chỉ số tổng quan">
         <div class="kpi">
           <span class="kpi__label">Tổng số task</span>
-          <span class="kpi__value">25</span>
+          <span class="kpi__value" id="kpi-total">–</span>
         </div>
         <div class="kpi">
           <span class="kpi__label">Đã hoàn thành</span>
-          <span class="kpi__value">9</span>
+          <span class="kpi__value" id="kpi-done">–</span>
         </div>
         <div class="kpi kpi--accent">
           <span class="kpi__label">Tỷ lệ hoàn thành</span>
-          <span class="kpi__value">36%</span>
+          <span class="kpi__value" id="kpi-rate">–</span>
         </div>
         <div class="kpi kpi--accent-alt">
           <span class="kpi__label">Quá hạn</span>
-          <span class="kpi__value">2</span>
+          <span class="kpi__value" id="kpi-overdue">–</span>
         </div>
       </section>
-      <!-- 4. Ghi chú: css/pages/stats.css -->
-      <p class="field__hint">
-        Số liệu mẫu cho giao diện tĩnh; ở Mốc 2 được tính từ dữ liệu board.
+      <!-- 4. Ghi chú: css/pages/stats.css. js/features/stats.js ghi phạm vi số liệu -->
+      <p class="field__hint" id="stats-note" role="status">
+        Số liệu được tính từ dữ liệu board.
       </p>
       <!-- 5. Các khung biểu đồ: css/pages/stats.css -->
       <div class="chart-grid">
@@ -180,8 +178,18 @@
           </div>
         </section>
       </div>
-      <p class="field__hint">Ba khung biểu đồ được vẽ bằng Chart.js ở Mốc 2.</p>
+      <p class="field__hint">Task có nhiều nhãn được tính ở mỗi nhãn.</p>
     </main>
+    <!-- Thư viện vẽ biểu đồ Chart.js 4.6.4 (CDN). integrity: trình duyệt chỉ chạy
+         tệp khi nội dung đúng với bản nhóm đã kiểm tra -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"
+      integrity="sha384-QNblkbyxBIEDBeWMlGbRmPym07awAt0w3j/IL6gBfgQ85NJYarUUYonyyUpT8zPS"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <!-- Tính số liệu và vẽ ba biểu đồ: js/features/stats.js -->
+    <script type="module" src="js/features/stats.js"></script>
     <!-- Nhớ lựa chọn giao diện sáng/tối giữa các trang: js/core/theme.js -->
     <script type="module" src="js/core/theme.js"></script>
   </body>
