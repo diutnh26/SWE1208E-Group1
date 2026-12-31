@@ -64,7 +64,7 @@ The app has three simulated roles:
 - **CSS3** (custom properties, `light-dark()` color themes, Flexbox, Grid, transitions); no CSS framework
 - **JavaScript ES6+** (DOM, events, modules); no front-end framework
 - **Data:** JSON seed files loaded with the Fetch API (`async/await`), stored in localStorage
-- **Fonts and icons:** Readex Pro (Google Fonts, variable weight 160 to 700), Font Awesome 5 (cdnjs)
+- **Fonts and icons:** Readex Pro (variable weight 160 to 700) and Anton (logo accent) from Google Fonts, Font Awesome 5 (cdnjs)
 - **Libraries:** Chart.js 4.6.4 (CDN) for the statistics page
 - **Tools:** Git and GitHub, Visual Studio Code, Live Server, Prettier
 - **Deployment:** GitHub Pages, served from the `main` branch

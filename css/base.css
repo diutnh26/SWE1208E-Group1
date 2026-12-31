@@ -194,18 +194,19 @@ a:hover {
 }
 
 .logo__text {
-  font-size: 32px;
+  font-size: 30px;
   line-height: 32px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -1px;
   color: var(--text);
 }
 
-/* Phần chữ nhấn trong logo: màu ấm, đậm nhất */
+/* Phần chữ nhấn trong logo: màu ấm, phông Anton (Google Fonts, nạp trong <head>). */
 .logo__accent {
-  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-family: "Anton", Impact, sans-serif;
   color: var(--logo);
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
   letter-spacing: 0.2px;
   margin-left: 2px;
 }
@@ -576,6 +577,27 @@ a:hover {
   background: var(--border);
 }
 
+/* Điện thoại hẹp dưới 360px: thu gọn header để không tràn ngang */
+@media (max-width: 359px) {
+  .site-header {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo__text {
+    font-size: 24px;
+  }
+
+  .logo__accent {
+    font-size: 24px;
+  }
+}
+
 @media (min-width: 768px) {
   .site-header {
     padding: 0 24px;
@@ -593,6 +615,10 @@ a:hover {
   .logo__text {
     font-size: 28px;
     line-height: 36px;
+  }
+
+  .logo__accent {
+    font-size: 28px;
   }
 
   .user-chip {
