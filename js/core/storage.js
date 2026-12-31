@@ -231,6 +231,29 @@ export function insert(entity, record) {
 }
 
 /**
+ * Thêm nhiều bản ghi trong một lần ghi, nhanh hơn gọi insert() nhiều lần.
+ * Mã id luôn được tạo mới. Trả về các bản ghi đã lưu, đúng thứ tự truyền vào.
+ */
+export function insertMany(entity, newRecords) {
+  if (newRecords.length === 0) return [];
+  const records = getAll(entity);
+  const firstNumber = Number(nextId(entity, records).slice(1));
+  const saved = newRecords.map((record, i) => ({
+    ...(["users", "boards", "tasks"].includes(entity) && {
+      createdAt: today(),
+    }),
+    ...record,
+    id: ID_PREFIX[entity] + (firstNumber + i),
+  }));
+  writeArray(entity, [...records, ...saved]);
+
+  // Mỗi board liên quan chỉ cần cập nhật updatedAt một lần
+  const parents = new Map(saved.map((r) => [r.boardId ?? r.taskId, r]));
+  parents.forEach((record) => touchBoard(entity, record));
+  return copy(saved);
+}
+
+/**
  * Sửa một bản ghi: chỉ các trường trong changes bị thay đổi.
  * Trả về bản ghi sau khi sửa.
  */

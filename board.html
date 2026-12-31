@@ -141,8 +141,12 @@
                   <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
                 </svg>
               </button>
-              <button class="btn hide-mobile" type="button">Import JSON</button>
-              <button class="btn hide-mobile" type="button">Export JSON</button>
+              <button class="btn hide-mobile" type="button" id="board-import">
+                Import JSON
+              </button>
+              <button class="btn hide-mobile" type="button" id="board-export">
+                Export JSON
+              </button>
               <a class="btn btn--primary" href="#task-form">+ Task</a>
             </div>
           </div>
@@ -652,6 +656,8 @@
         </section>
       </article>
     </div>
+    <!-- Xuất và nhập board dạng JSON: js/features/io.js -->
+    <script type="module" src="js/features/io.js"></script>
     <!-- Nhớ lựa chọn giao diện sáng/tối giữa các trang: js/core/theme.js -->
     <script type="module" src="js/core/theme.js"></script>
   </body>

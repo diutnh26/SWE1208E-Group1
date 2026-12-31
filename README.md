@@ -53,10 +53,11 @@ The app has three simulated roles:
 | `js/features/admin.js`                 | User management, search, pagination, all boards  | Tình   | Done    |
 | `js/features/calendar.js`              | Month grid by due date, overdue tasks, filter    | Tình   | Done    |
 | `js/features/stats.js`                 | Totals and three charts with Chart.js            | Tình   | Done    |
+| `js/features/io.js`                    | Export a board to JSON, import as a new board    | Tình   | Done    |
 | `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Next    |
 | `js/features/board.js`                 | Render board, task CRUD, drag and drop           | Hiếu   | Next    |
 | `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Planned |
-| `js/features/history.js`, `io.js`      | Undo and redo; JSON import and export            | Tình   | Planned |
+| `js/features/history.js`               | Undo and redo, keyboard shortcuts                | Tình   | Next    |
 
 ## Tech Stack
 
@@ -147,6 +148,7 @@ SWE1208E-Group1/
 │   └── features/       # One module per page or feature
 │       ├── admin.js
 │       ├── calendar.js
+│       ├── io.js
 │       └── stats.js
 └── README.md
 ```
