@@ -194,3 +194,25 @@ export function paginate(
     totalPages: totalPages
   };
 }
+import { filterTasks } from "./filterTasks.js";
+import { sortTasks } from "./sortTasks.js";
+import { filterAndSortTasks } from "./filterAndSortTasks.js";
+import { paginate } from "./paginate.js";
+
+const filtered = filterTasks(tasks, {
+  search: "meeting",
+  priority: "high",
+  due: "all"
+});
+
+const sorted = sortTasks(filtered, "newest");
+
+const result = filterAndSortTasks(
+  tasks,
+  { priority: "high" },
+  "newest"
+);
+
+const pageResult = paginate(result, 1, 10);
+
+console.log(pageResult);
