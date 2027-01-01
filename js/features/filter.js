@@ -1,0 +1,100 @@
+import { normalize } from "../core/utils.js";
+
+export function filterTasks(tasks, filters = {}) {
+  const keyword = normalize(filters.search ?? "");
+
+  return tasks.filter((task) => {
+    const text = normalize(
+      `${task.title ?? ""} ${task.description ?? ""}`
+    );
+
+    if (keyword && !text.includes(keyword)) {
+      return false;
+    }
+
+    if (
+      filters.boardId &&
+      filters.boardId !== "all" &&
+      task.boardId !== filters.boardId
+    ) {
+      return false;
+    }
+
+    if (
+      filters.columnId &&
+      filters.columnId !== "all" &&
+      task.columnId !== filters.columnId
+    ) {
+      return false;
+    }
+
+    if (
+      filters.priority &&
+      filters.priority !== "all" &&
+      task.priority !== filters.priority
+    ) {
+      return false;
+    }
+
+    if (
+      filters.label &&
+      filters.label !== "all" &&
+      !(task.labelIds ?? []).includes(filters.label)
+    ) {
+      return false;
+    }
+
+    if (
+      filters.assignee &&
+      filters.assignee !== "all" &&
+      !(task.assigneeIds ?? []).includes(filters.assignee)
+    ) {
+      return false;
+    }
+
+    if (filters.due && filters.due !== "all") {
+      const dueDate = task.dueDate;
+      const today = filters.today ?? todayIso();
+
+      if (filters.due === "none" && dueDate) {
+        return false;
+      }
+
+      if (filters.due === "has-date" && !dueDate) {
+        return false;
+      }
+
+      if (
+        filters.due === "overdue" &&
+        !(dueDate && dueDate < today)
+      ) {
+        return false;
+      }
+
+      if (
+        filters.due === "today" &&
+        dueDate !== today
+      ) {
+        return false;
+      }
+
+      if (
+        filters.due === "upcoming" &&
+        !(dueDate && dueDate >= today)
+      ) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+}
+
+function todayIso() {
+  const now = new Date();
+
+  const pad = (number) =>
+    String(number).padStart(2, "0");
+
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
