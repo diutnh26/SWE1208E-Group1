@@ -73,7 +73,7 @@
           <span class="avatar">AD</span>
           <span>Quản trị viên</span>
         </div>
-        <a class="btn btn--ghost hide-mobile" href="login.html">Đăng xuất</a>
+        <a class="btn btn--ghost hide-mobile btn--logout" href="login.html">Đăng xuất</a>
         <details class="mobile-menu">
           <summary class="btn btn--icon" aria-label="Mở menu">
             <svg
@@ -95,7 +95,7 @@
               Quản trị
             </a>
             <div class="mobile-menu__divider"></div>
-            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+            <a class="mobile-menu__link" href="login.html" data-logout>Đăng xuất</a>
           </nav>
         </details>
       </div>
@@ -633,5 +633,6 @@
     <script type="module" src="js/features/admin.js"></script>
     <!-- Nhớ lựa chọn giao diện sáng/tối giữa các trang: js/core/theme.js -->
     <script type="module" src="js/core/theme.js"></script>
+    <script type="module" src="js/features/auth.js"></script>
   </body>
 </html>

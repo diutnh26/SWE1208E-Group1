@@ -1,4 +1,4 @@
-import * as storage from"../core/strorage.js";
+import * as storage from"../core/storage.js";
 import{toast}from"../core/ui.js";
 import{
     normalizeEmail,
@@ -8,7 +8,9 @@ import{
 
 const $=(selector)=>document.querySelector(selector);
 
-const PAGE=location.pathname.split("/").pop()||"index.html";
+const PAGE = (
+  location.pathname.split("/").pop() || "index.html"
+).replace(/\.html$/i, "");
 
 function destinationFor(user){
     return user?.role=="admin"
@@ -65,22 +67,45 @@ function updateHeader(user) {
   }
 }
 
-function bindLogout() {
-  document.querySelectorAll(".btn--logout").forEach((link) => {
+function saveToast(message, type = "success") {
+  sessionStorage.setItem(
+    "app:pending-toast",
+    JSON.stringify({ message, type })
+  );
+}
 
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
+function showPendingToast() {
+  const pending = sessionStorage.getItem("app:pending-toast");
 
-      storage.clearSession();
+  if (!pending) return;
 
-      toast("Đã đăng xuất.", {
-        type: "success"
-      });
+  sessionStorage.removeItem("app:pending-toast");
 
-      location.href = "index.html";
+  try {
+    const data = JSON.parse(pending);
+
+    toast(data.message, {
+      type: data.type
     });
+  } catch (error) {
+    console.error(error);
+  }
+}
 
-  });
+function bindLogout() {
+  document
+    .querySelectorAll(".btn--logout, [data-logout]")
+    .forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        storage.clearSession();
+
+        saveToast("Đã đăng xuất.", "success");
+
+        location.href = "index.html";
+      });
+    });
 }
 
 function guardPage(user) {
@@ -89,8 +114,7 @@ function guardPage(user) {
     PAGE === "login.html" ||
     PAGE === "register.html";
 
-  const isGuestPage =
-    PAGE === "index.html";
+  const isGuestPage = PAGE === "index";
 
   if (isAuthPage && user) {
     location.replace(destinationFor(user));
@@ -102,7 +126,7 @@ function guardPage(user) {
     return false;
   }
 
-  if (PAGE === "admin.html" && user?.role !== "admin") {
+  if (PAGE === "admin" && user?.role !== "admin") {
     location.replace("boards.html");
     return false;
   }
@@ -120,7 +144,7 @@ function bindLogin() {
 
   const passwordInput = $("#login-password");
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit"), (event) => {
 
     event.preventDefault();
 
@@ -148,6 +172,8 @@ function bindLogin() {
 
       return;
     }
+}
+}
 
     const email = normalizeEmail(values.email);
 
@@ -181,13 +207,8 @@ function bindLogin() {
 
     storage.setSession(user);
 
-    toast(`Xin chào ${user.name}!`, {
-      type: "success"
-    });
-
-    location.href = destinationFor(user);
-
-  });
+   saveToast(`Xin chào ${user.name}!`, "success");
+location.href = destinationFor(user);
 
   [emailInput, passwordInput].forEach((input) => {
 
@@ -196,7 +217,6 @@ function bindLogin() {
     });
 
   });
-}
 
 function bindRegister() {
 
@@ -219,6 +239,21 @@ function bindRegister() {
       password: passwordInput.value,
       confirm: confirmInput.value
     };
+    
+passwordInput.addEventListener("input", () => {
+  showFieldError(passwordInput, "");
+  showFieldError(confirmInput, "");
+});
+
+confirmInput.addEventListener("input", () => {
+  showFieldError(confirmInput, "");
+});
+
+[nameInput, emailInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    showFieldError(input, "");
+  });
+});
 
     const errors = validateRegistration(values);
 
@@ -280,11 +315,8 @@ function bindRegister() {
 
     storage.setSession(user);
 
-    toast("Tạo tài khoản thành công!", {
-      type: "success"
-    });
-
-    location.href = "boards.html";
+    saveToast("Tạo tài khoản thành công!", "success");
+location.href = "boards.html";
 
   });
 
@@ -314,7 +346,6 @@ async function start() {
       ? storage.getById("users", session.userId)
       : null;
 
-    // Xóa phiên không còn hợp lệ.
     if (
       session &&
       (
@@ -370,3 +401,5 @@ async function start() {
 }
 
 start();
+await storage.init();
+showPendingToast();
