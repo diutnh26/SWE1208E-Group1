@@ -160,3 +160,37 @@ export function filterAndSortTasks(
     sort
   );
 }
+export function paginate(
+  items,
+  page = 1,
+  pageSize = 10
+) {
+  const size = Math.max(
+    1,
+    Number(pageSize) || 10
+  );
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(items.length / size)
+  );
+
+  const currentPage = Math.min(
+    Math.max(1, Number(page) || 1),
+    totalPages
+  );
+
+  const start = (currentPage - 1) * size;
+
+  return {
+    items: items.slice(start, start + size),
+
+    page: currentPage,
+
+    pageSize: size,
+
+    totalItems: items.length,
+
+    totalPages: totalPages
+  };
+}
