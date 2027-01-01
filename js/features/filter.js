@@ -147,3 +147,16 @@ export function sortTasks(tasks, sort = "newest") {
     comparators[sort] ?? comparators.newest
   );
 }
+import { filterTasks } from "./filterTasks.js";
+import { sortTasks } from "./sortTasks.js";
+
+export function filterAndSortTasks(
+  tasks,
+  filters = {},
+  sort = "newest"
+) {
+  return sortTasks(
+    filterTasks(tasks, filters),
+    sort
+  );
+}
