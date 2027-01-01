@@ -98,3 +98,52 @@ function todayIso() {
 
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
+const PRIORITY_ORDER = {
+  high: 0,
+  medium: 1,
+  low: 2
+};
+
+export function sortTasks(tasks, sort = "newest") {
+  const result = [...tasks];
+
+  const byTitle = (a, b) =>
+    (a.title ?? "").localeCompare(
+      b.title ?? "",
+      "vi"
+    );
+
+  const byDue = (a, b) =>
+    (a.dueDate || "9999-12-31").localeCompare(
+      b.dueDate || "9999-12-31"
+    );
+
+  const byCreated = (a, b) =>
+    (b.createdAt ?? "").localeCompare(
+      a.createdAt ?? ""
+    );
+
+  const comparators = {
+    newest: byCreated,
+
+    oldest: (a, b) =>
+      byCreated(b, a),
+
+    title: byTitle,
+
+    due: byDue,
+
+    priority: (a, b) =>
+      (
+        PRIORITY_ORDER[a.priority] ?? 9
+      ) -
+      (
+        PRIORITY_ORDER[b.priority] ?? 9
+      ) ||
+      byDue(a, b)
+  };
+
+  return result.sort(
+    comparators[sort] ?? comparators.newest
+  );
+}
