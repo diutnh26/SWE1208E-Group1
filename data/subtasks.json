@@ -1,0 +1,107 @@
+[
+  {
+    "id": "s1",
+    "taskId": "t1",
+    "title": "Khung form đăng nhập",
+    "done": false,
+    "order": 0
+  },
+  {
+    "id": "s2",
+    "taskId": "t1",
+    "title": "Ràng buộc email và mật khẩu",
+    "done": false,
+    "order": 1
+  },
+  {
+    "id": "s3",
+    "taskId": "t1",
+    "title": "Nút điền tài khoản mẫu",
+    "done": false,
+    "order": 2
+  },
+  {
+    "id": "s4",
+    "taskId": "t6",
+    "title": "Khung HTML của cột",
+    "done": true,
+    "order": 0
+  },
+  {
+    "id": "s5",
+    "taskId": "t6",
+    "title": "CSS card task",
+    "done": true,
+    "order": 1
+  },
+  {
+    "id": "s6",
+    "taskId": "t6",
+    "title": "Thanh lọc task",
+    "done": true,
+    "order": 2
+  },
+  {
+    "id": "s7",
+    "taskId": "t6",
+    "title": "Cuộn ngang trên mobile",
+    "done": false,
+    "order": 3
+  },
+  {
+    "id": "s8",
+    "taskId": "t6",
+    "title": "Kiểm tra W3C Validator",
+    "done": false,
+    "order": 4
+  },
+  {
+    "id": "s9",
+    "taskId": "t8",
+    "title": "Đọc đề bài Topic 3",
+    "done": true,
+    "order": 0
+  },
+  {
+    "id": "s10",
+    "taskId": "t8",
+    "title": "Liệt kê yêu cầu chức năng",
+    "done": true,
+    "order": 1
+  },
+  {
+    "id": "s11",
+    "taskId": "t8",
+    "title": "Liệt kê yêu cầu phi chức năng",
+    "done": true,
+    "order": 2
+  },
+  {
+    "id": "s12",
+    "taskId": "t8",
+    "title": "Viết bảng yêu cầu cho Chương 2",
+    "done": true,
+    "order": 3
+  },
+  {
+    "id": "s13",
+    "taskId": "t4",
+    "title": "Đọc sáu tệp JSON bằng fetch",
+    "done": false,
+    "order": 0
+  },
+  {
+    "id": "s14",
+    "taskId": "t4",
+    "title": "Đọc, ghi localStorage",
+    "done": false,
+    "order": 1
+  },
+  {
+    "id": "s15",
+    "taskId": "t4",
+    "title": "Khôi phục khi dữ liệu hỏng",
+    "done": false,
+    "order": 2
+  }
+]

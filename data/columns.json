@@ -1,0 +1,62 @@
+[
+  {
+    "id": "c1",
+    "boardId": "b1",
+    "title": "To do",
+    "order": 0
+  },
+  {
+    "id": "c2",
+    "boardId": "b1",
+    "title": "In progress",
+    "order": 1
+  },
+  {
+    "id": "c3",
+    "boardId": "b1",
+    "title": "Done",
+    "order": 2
+  },
+  {
+    "id": "c4",
+    "boardId": "b2",
+    "title": "To do",
+    "order": 0
+  },
+  {
+    "id": "c5",
+    "boardId": "b2",
+    "title": "Đang viết",
+    "order": 1
+  },
+  {
+    "id": "c6",
+    "boardId": "b2",
+    "title": "Chờ duyệt",
+    "order": 2
+  },
+  {
+    "id": "c7",
+    "boardId": "b2",
+    "title": "Done",
+    "order": 3
+  },
+  {
+    "id": "c8",
+    "boardId": "b3",
+    "title": "To do",
+    "order": 0
+  },
+  {
+    "id": "c9",
+    "boardId": "b3",
+    "title": "In progress",
+    "order": 1
+  },
+  {
+    "id": "c10",
+    "boardId": "b3",
+    "title": "Done",
+    "order": 2
+  }
+]

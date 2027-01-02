@@ -1,0 +1,22 @@
+[
+  {
+    "id": "l-design",
+    "name": "Thiết kế",
+    "color": "purple"
+  },
+  {
+    "id": "l-code",
+    "name": "Code",
+    "color": "blue"
+  },
+  {
+    "id": "l-css",
+    "name": "CSS",
+    "color": "green"
+  },
+  {
+    "id": "l-report",
+    "name": "Báo cáo",
+    "color": "amber"
+  }
+]
