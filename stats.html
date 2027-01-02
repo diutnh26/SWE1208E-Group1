@@ -95,7 +95,10 @@
               Thống kê
             </a>
             <div class="mobile-menu__divider"></div>
-            <a class="mobile-menu__link" href="login.html">Đăng xuất</a>
+            <!-- [SỬA 15] data-logout để auth.js bắt được nút này và xóa phiên -->
+            <a class="mobile-menu__link" href="login.html" data-logout>
+              Đăng xuất
+            </a>
           </nav>
         </details>
       </div>
@@ -188,10 +191,12 @@
       crossorigin="anonymous"
       defer
     ></script>
+    <!-- [SỬA 3] auth.js đứng trước module của trang: kiểm tra quyền xong mới
+         hiển thị dữ liệu -->
+    <script type="module" src="js/features/auth.js"></script>
     <!-- Tính số liệu và vẽ ba biểu đồ: js/features/stats.js -->
     <script type="module" src="js/features/stats.js"></script>
     <!-- Nhớ lựa chọn giao diện sáng/tối giữa các trang: js/core/theme.js -->
     <script type="module" src="js/core/theme.js"></script>
-    <script type="module" src="js/features/auth.js"></script>
   </body>
 </html>

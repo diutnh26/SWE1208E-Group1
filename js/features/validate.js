@@ -1,7 +1,15 @@
+/* =========================================================
+   validate.js: quy tắc kiểm tra dữ liệu form, STT 23
+   Mỗi hàm trả về chuỗi rỗng khi hợp lệ, hoặc câu báo lỗi.
+   Không thao tác DOM, nên form nào cũng dùng lại được.
+   ========================================================= */
+
 import { normalize } from "../core/utils.js";
 
 export function normalizeEmail(value) {
-  return String(value ?? "").trim().toLowerCase();
+  return String(value ?? "")
+    .trim()
+    .toLowerCase();
 }
 
 export function validateEmail(value) {
@@ -31,18 +39,11 @@ export function validatePassword(value) {
   }
 
   return "";
-}export function validatePassword(value) {
-  const password = String(value ?? "");
-
-  if (password.length < 8) return "Mật khẩu phải có ít nhất 8 ký tự.";
-
-  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
-    return "Mật khẩu phải có cả chữ và số.";
-  }
-
-  return "";
 }
 
+// [SỬA 9] Hàm validatePassword từng được dán hai lần liền nhau. Trong một
+// module không được khai báo trùng tên, nên cả file báo SyntaxError và
+// auth.js (có import file này) cũng không chạy.
 export function validateConfirmPassword(password, confirmation) {
   return String(password ?? "") === String(confirmation ?? "")
     ? ""

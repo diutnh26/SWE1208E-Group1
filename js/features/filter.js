@@ -1,12 +1,39 @@
-import { normalize } from "../core/utils.js";
+/* =========================================================
+   filter.js: tìm, lọc, sắp xếp và phân trang task, STT 27
+   Các hàm chỉ nhận mảng task và trả về mảng mới, không thao tác DOM.
+   board.js đọc các ô lọc trên trang rồi gọi filterAndSortTasks().
+
+   Cách dùng:
+     filterAndSortTasks(tasks, { search: "css", priority: "high" }, "due")
+   ========================================================= */
+
+// [SỬA 10] todayIso() tự viết được thay bằng hàm chung trong utils.js
+import {
+  doneColumnIds,
+  isOverdue,
+  normalize,
+  todayIso,
+  toIso,
+} from "../core/utils.js";
+
+// [SỬA 11] Ngày Chủ nhật của tuần chứa hôm nay (tuần bắt đầu từ thứ Hai,
+// giống trang Lịch), dùng cho lựa chọn "Trong tuần này" trên board.html
+function endOfWeek(today) {
+  const [year, month, day] = today.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  date.setDate(date.getDate() + ((7 - date.getDay()) % 7));
+  return toIso(date);
+}
 
 export function filterTasks(tasks, filters = {}) {
   const keyword = normalize(filters.search ?? "");
+  // Tính một lần trước khi lọc, không tính lại cho từng task
+  const today = filters.today ?? todayIso();
+  const done = filters.due === "overdue" ? doneColumnIds() : null;
+  const weekEnd = endOfWeek(today);
 
   return tasks.filter((task) => {
-    const text = normalize(
-      `${task.title ?? ""} ${task.description ?? ""}`
-    );
+    const text = normalize(`${task.title ?? ""} ${task.description ?? ""}`);
 
     if (keyword && !text.includes(keyword)) {
       return false;
@@ -54,7 +81,6 @@ export function filterTasks(tasks, filters = {}) {
 
     if (filters.due && filters.due !== "all") {
       const dueDate = task.dueDate;
-      const today = filters.today ?? todayIso();
 
       if (filters.due === "none" && dueDate) {
         return false;
@@ -64,24 +90,25 @@ export function filterTasks(tasks, filters = {}) {
         return false;
       }
 
+      // [SỬA 12] Task đã xong thì không còn là quá hạn, dù hạn đã qua.
+      // isOverdue() dùng chung với trang Lịch và Thống kê nên số liệu khớp.
+      if (filters.due === "overdue" && !isOverdue(task, done, today)) {
+        return false;
+      }
+
+      // [SỬA 11] Từ hôm nay đến hết Chủ nhật
       if (
-        filters.due === "overdue" &&
-        !(dueDate && dueDate < today)
+        filters.due === "week" &&
+        !(dueDate && dueDate >= today && dueDate <= weekEnd)
       ) {
         return false;
       }
 
-      if (
-        filters.due === "today" &&
-        dueDate !== today
-      ) {
+      if (filters.due === "today" && dueDate !== today) {
         return false;
       }
 
-      if (
-        filters.due === "upcoming" &&
-        !(dueDate && dueDate >= today)
-      ) {
+      if (filters.due === "upcoming" && !(dueDate && dueDate >= today)) {
         return false;
       }
     }
@@ -90,95 +117,53 @@ export function filterTasks(tasks, filters = {}) {
   });
 }
 
-function todayIso() {
-  const now = new Date();
-
-  const pad = (number) =>
-    String(number).padStart(2, "0");
-
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
 const PRIORITY_ORDER = {
   high: 0,
   medium: 1,
-  low: 2
+  low: 2,
 };
 
 export function sortTasks(tasks, sort = "newest") {
   const result = [...tasks];
 
-  const byTitle = (a, b) =>
-    (a.title ?? "").localeCompare(
-      b.title ?? "",
-      "vi"
-    );
+  const byTitle = (a, b) => (a.title ?? "").localeCompare(b.title ?? "", "vi");
 
   const byDue = (a, b) =>
-    (a.dueDate || "9999-12-31").localeCompare(
-      b.dueDate || "9999-12-31"
-    );
+    (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31");
 
   const byCreated = (a, b) =>
-    (b.createdAt ?? "").localeCompare(
-      a.createdAt ?? ""
-    );
+    (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
 
   const comparators = {
     newest: byCreated,
 
-    oldest: (a, b) =>
-      byCreated(b, a),
+    oldest: (a, b) => byCreated(b, a),
 
     title: byTitle,
 
     due: byDue,
 
     priority: (a, b) =>
-      (
-        PRIORITY_ORDER[a.priority] ?? 9
-      ) -
-      (
-        PRIORITY_ORDER[b.priority] ?? 9
-      ) ||
-      byDue(a, b)
+      (PRIORITY_ORDER[a.priority] ?? 9) - (PRIORITY_ORDER[b.priority] ?? 9) ||
+      byDue(a, b),
   };
 
-  return result.sort(
-    comparators[sort] ?? comparators.newest
-  );
+  return result.sort(comparators[sort] ?? comparators.newest);
 }
-import { filterTasks } from "./filterTasks.js";
-import { sortTasks } from "./sortTasks.js";
 
-export function filterAndSortTasks(
-  tasks,
-  filters = {},
-  sort = "newest"
-) {
-  return sortTasks(
-    filterTasks(tasks, filters),
-    sort
-  );
+// [SỬA 13] Bỏ các dòng import từ filterTasks.js, sortTasks.js,
+// filterAndSortTasks.js và paginate.js: những file đó không tồn tại, và các
+// hàm đã nằm ngay trong file này nên gọi thẳng được.
+export function filterAndSortTasks(tasks, filters = {}, sort = "newest") {
+  return sortTasks(filterTasks(tasks, filters), sort);
 }
-export function paginate(
-  items,
-  page = 1,
-  pageSize = 10
-) {
-  const size = Math.max(
-    1,
-    Number(pageSize) || 10
-  );
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(items.length / size)
-  );
+export function paginate(items, page = 1, pageSize = 10) {
+  const size = Math.max(1, Number(pageSize) || 10);
 
-  const currentPage = Math.min(
-    Math.max(1, Number(page) || 1),
-    totalPages
-  );
+  const totalPages = Math.max(1, Math.ceil(items.length / size));
+
+  const currentPage = Math.min(Math.max(1, Number(page) || 1), totalPages);
 
   const start = (currentPage - 1) * size;
 
@@ -191,28 +176,9 @@ export function paginate(
 
     totalItems: items.length,
 
-    totalPages: totalPages
+    totalPages: totalPages,
   };
 }
-import { filterTasks } from "./filterTasks.js";
-import { sortTasks } from "./sortTasks.js";
-import { filterAndSortTasks } from "./filterAndSortTasks.js";
-import { paginate } from "./paginate.js";
 
-const filtered = filterTasks(tasks, {
-  search: "meeting",
-  priority: "high",
-  due: "all"
-});
-
-const sorted = sortTasks(filtered, "newest");
-
-const result = filterAndSortTasks(
-  tasks,
-  { priority: "high" },
-  "newest"
-);
-
-const pageResult = paginate(result, 1, 10);
-
-console.log(pageResult);
+// [SỬA 14] Bỏ đoạn chạy thử ở cuối file (filterTasks(tasks, ...), console.log):
+// biến tasks không có ở đây nên file dừng vì ReferenceError ngay khi được nạp.
