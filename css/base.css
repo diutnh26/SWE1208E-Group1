@@ -294,6 +294,18 @@ a:hover {
   color: var(--text);
 }
 
+/* Nút chưa dùng được, ví dụ Hoàn tác khi chưa có thao tác nào */
+.btn:disabled,
+.btn:disabled:hover {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  transform: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn:active {
   transform: translateY(1px);
 }

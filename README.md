@@ -2,7 +2,7 @@
 
 Group project for the SWE1208E Front-End Programming course (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
-> **Status:** Milestone 1 complete (HTML and CSS for all 8 pages, light and dark themes). Milestone 2 in progress: the data layer, shared UI states, theme persistence and the admin page are done; authentication and the board page are next. Code freeze on 03/01/2027, final report on 07/01/2027.
+> **Status:** Milestone 1 complete (HTML and CSS for all 8 pages, light and dark themes). Milestone 2 in progress: login, the board page, calendar, statistics, admin, import and export work with real data; the board list and undo/redo are next. Code freeze on 03/01/2027, final report on 07/01/2027.
 
 Live site: https://diutnh26.github.io/SWE1208E-Group1/
 
@@ -55,7 +55,8 @@ The app has three simulated roles:
 | `js/features/stats.js`                 | Totals and three charts with Chart.js            | Tình   | Done   |
 | `js/features/io.js`                    | Export a board to JSON, import as a new board    | Tình   | Done   |
 | `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Done   |
-| `js/features/board.js`                 | Render board, task CRUD, drag and drop           | Hiếu   | Next   |
+| `js/features/board.js`                 | Board, columns, tasks, drag and drop, checklist  | Tình   | Done   |
+| `js/features/boards.js`                | Board list: create, rename and delete boards     | Tình   | Next   |
 | `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Done   |
 | `js/features/history.js`               | Undo and redo, keyboard shortcuts                | Tình   | Next   |
 
@@ -142,12 +143,13 @@ SWE1208E-Group1/
 ├── js/
 │   ├── core/           # Shared modules imported by every feature
 │   │   ├── storage.js  # The only module that reads and writes data
-│   │   ├── ui.js       # Loading, error and empty states, toasts
+│   │   ├── ui.js       # Loading, error and empty states, toasts, modals
 │   │   ├── theme.js    # Remembers the light or dark theme
 │   │   └── utils.js    # Dates, text helpers, done and overdue tasks
 │   └── features/       # One module per page or feature
 │       ├── admin.js
 │       ├── auth.js
+│       ├── board.js
 │       ├── calendar.js
 │       ├── filter.js
 │       ├── io.js

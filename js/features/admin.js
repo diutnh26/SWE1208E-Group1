@@ -11,15 +11,15 @@
    4. Bảng tất cả board
    5. Modal thêm, sửa người dùng  (div#user-form)
    6. Modal xác nhận xóa  (div#delete-user)
-   7. Tab, phím Esc và khởi động trang
+   7. Tab và khởi động trang
 
    Modal vẫn mở bằng :target như Mốc 1 (đổi location.hash);
-   JavaScript chỉ điền dữ liệu vào form trước khi mở.
+   openModal, closeModal trong js/core/ui.js lo phím Esc và trả focus.
    Việc chặn người không phải Admin do auth.js đảm nhận.
    ========================================================= */
 
 import * as storage from "../core/storage.js";
-import { el, loadPage, toast } from "../core/ui.js";
+import { closeModal, el, loadPage, openModal, toast } from "../core/ui.js";
 import {
   doneColumnIds,
   formatDate,
@@ -395,17 +395,6 @@ const fields = {
   role: $("#user-role-select"),
   status: $("#user-status"),
 };
-let returnFocus = null; // phần tử nhận lại focus khi đóng modal
-
-function openModal(id) {
-  returnFocus = document.activeElement;
-  location.hash = id;
-}
-
-function closeModal() {
-  location.hash = "#";
-  returnFocus?.focus();
-}
 
 function openUserForm(userId = null) {
   state.editingId = userId;
@@ -531,7 +520,7 @@ $("#delete-user .btn--danger-solid").addEventListener("click", (event) => {
 });
 
 /* ---------------------------------------------------------
-   7. Tab, phím Esc và khởi động trang
+   7. Tab và khởi động trang
    --------------------------------------------------------- */
 
 // Thanh tìm kiếm: lọc ngay khi gõ, Enter không gửi form
@@ -567,13 +556,6 @@ function syncTabs() {
 }
 window.addEventListener("hashchange", syncTabs);
 syncTabs();
-
-// Esc đóng modal đang mở (modal :target không tự làm được việc này)
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.querySelector(".modal:target")) {
-    closeModal();
-  }
-});
 
 // Vùng hiển thị trạng thái đang tải, lỗi: khung bảng người dùng.
 // Giữ lại bảng để gắn lại sau khi dữ liệu sẵn sàng.

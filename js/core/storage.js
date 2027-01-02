@@ -208,7 +208,14 @@ function nextId(entity, records) {
   return prefix + (max + 1);
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
+// Ngày hôm nay theo giờ máy. Không dùng toISOString() vì đó là giờ UTC: ở
+// Việt Nam trước 7 giờ sáng sẽ ra ngày hôm trước. (utils.js có hàm tương tự
+// nhưng utils.js import file này, nên không import ngược lại.)
+function today() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 
 /**
  * Thêm một bản ghi. Mã id được tạo tự động nếu chưa có.

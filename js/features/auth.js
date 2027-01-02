@@ -8,7 +8,7 @@
 import * as storage from "../core/storage.js";
 // [SỬA 1] Dùng toastNextPage có sẵn trong ui.js thay cho saveToast và
 // showPendingToast tự viết: hai cách làm cùng một việc nên chỉ giữ một.
-import { toastNextPage } from "../core/ui.js";
+import { el, toastNextPage } from "../core/ui.js";
 // [SỬA 2] Dùng hàm chung để tên và chữ viết tắt giống các trang khác.
 import { initials, shortName } from "../core/utils.js";
 import {
@@ -64,6 +64,20 @@ function updateHeader(user) {
   if (avatar) avatar.textContent = initials(user.name);
   if (name) name.textContent = shortName(user.name);
   chip.title = user.name;
+
+  if (user.role === "admin") addAdminLinks();
+}
+
+// Admin xem được mọi trang của Member, nên menu cần có đường quay lại trang
+// Quản trị. admin.html đã có sẵn link này nên không thêm lần nữa.
+function addAdminLinks() {
+  if (document.querySelector('a[href="admin.html"]')) return;
+
+  const link = (className) =>
+    el("a", { className, href: "admin.html" }, "Quản trị");
+
+  $(".main-nav")?.append(link("main-nav__link"));
+  $(".mobile-menu__divider")?.before(link("mobile-menu__link"));
 }
 
 function bindLogout() {

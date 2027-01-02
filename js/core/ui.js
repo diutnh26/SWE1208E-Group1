@@ -206,6 +206,14 @@ function toastRegion() {
   return region;
 }
 
+// Chỉ giữ lại thông báo lỗi; thông báo thường nhường chỗ cho cái mới hoặc cho
+// modal vừa mở, để không xếp chồng và che nội dung
+function clearToasts() {
+  document
+    .querySelectorAll(".toast:not(.toast--danger)")
+    .forEach((item) => item.remove());
+}
+
 /**
  * Hiện một thông báo ngắn rồi tự ẩn.
  * type: "info" (mặc định), "success", "danger"
@@ -216,6 +224,7 @@ export function toast(message, { type = "info", duration = 3000 } = {}) {
     { className: `toast${type === "info" ? "" : ` toast--${type}`}` },
     message,
   );
+  clearToasts();
   toastRegion().append(item);
   setTimeout(() => item.remove(), duration);
   return item;
@@ -246,7 +255,80 @@ function showPendingToast() {
 showPendingToast();
 
 /* ---------------------------------------------------------
-   4. Nạp trang: gom đủ ba trạng thái vào một lời gọi
+   4. Modal
+   CSS mở modal bằng :target (base: .modal:target { display: flex }), nên
+   mở, đóng modal là đổi location.hash. JavaScript làm thêm bốn việc:
+   - Khóa phần trang phía sau bằng thuộc tính inert, để phím Tab chỉ đi
+     trong modal
+   - Đóng bằng phím Esc, nút Hủy, nút đóng và vùng nền mờ
+   - Trả focus về nút đã mở modal
+   - Giữ nguyên vị trí cuộn của trang khi hash thay đổi
+   --------------------------------------------------------- */
+
+let returnFocus = null;
+let returnKey = null;
+
+const openedModal = () => document.querySelector(".modal:target");
+
+/**
+ * Đưa focus về phần tử có data-focus-key cho trước. Trang vẽ lại danh sách
+ * thì phần tử cũ bị thay, nhưng phần tử mới mang cùng khóa nên vẫn tìm được.
+ */
+export function focusByKey(key) {
+  if (!key) return;
+  document
+    .querySelector(`[data-focus-key="${CSS.escape(key)}"]`)
+    ?.focus({ preventScroll: true });
+}
+
+function setHash(hash) {
+  const { scrollX, scrollY } = window;
+  // replace: không thêm vào lịch sử, để nút Back không mở lại một modal cũ
+  location.replace(hash);
+  window.scrollTo(scrollX, scrollY);
+  lockPage();
+}
+
+function lockPage() {
+  const locked = openedModal() !== null;
+  document
+    .querySelectorAll("body > header, body > main, body > footer")
+    .forEach((part) => (part.inert = locked));
+}
+
+export function openModal(id) {
+  if (!openedModal()) {
+    returnFocus = document.activeElement;
+    returnKey = returnFocus?.dataset.focusKey ?? null;
+    clearToasts();
+  }
+  setHash(id);
+}
+
+export function closeModal() {
+  if (!openedModal()) return;
+  setHash("#");
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  else focusByKey(returnKey);
+  returnFocus = null;
+}
+
+window.addEventListener("hashchange", lockPage);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeModal();
+});
+
+// Nút Hủy, nút đóng và nền mờ đều là link href="#" trong modal
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented) return;
+  if (!event.target.closest('.modal a[href="#"]')) return;
+  event.preventDefault();
+  closeModal();
+});
+
+/* ---------------------------------------------------------
+   5. Nạp trang: gom đủ ba trạng thái vào một lời gọi
    --------------------------------------------------------- */
 
 /**
