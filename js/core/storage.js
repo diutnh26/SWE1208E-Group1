@@ -360,7 +360,63 @@ function touchBoard(entity, record) {
 }
 
 /* ---------------------------------------------------------
-   7. Phiên đăng nhập và giao diện (khóa nextup.session, nextup.theme)
+   7. Chụp và khôi phục cả một board, dùng cho hoàn tác (history.js)
+   --------------------------------------------------------- */
+
+/**
+ * Lấy toàn bộ dữ liệu của một board: board, cột, task và sub-task.
+ * Trả về null khi board không còn tồn tại.
+ */
+export function getBoardData(boardId) {
+  const board = getById("boards", boardId);
+  if (!board) return null;
+  const tasks = query("tasks", (t) => t.boardId === boardId);
+  const taskIds = new Set(tasks.map((t) => t.id));
+  return {
+    boards: [board],
+    columns: query("columns", (c) => c.boardId === boardId),
+    tasks,
+    subtasks: query("subtasks", (s) => taskIds.has(s.taskId)),
+  };
+}
+
+/**
+ * Đưa một board về đúng dữ liệu đã lấy bằng getBoardData(), kể cả khi board
+ * đã bị xóa. Ghi đủ bốn khóa hoặc không ghi khóa nào: nếu lỗi giữa chừng thì
+ * trả lại nội dung cũ.
+ */
+export function setBoardData(boardId, data) {
+  const current = getBoardData(boardId);
+  const entities = ["boards", "columns", "tasks", "subtasks"];
+  const keys = entities.map((entity) => PREFIX + entity);
+  const backup = keys.map((key) => localStorage.getItem(key));
+
+  try {
+    for (const entity of entities) {
+      const oldIds = new Set(current?.[entity].map((record) => record.id));
+      const records = getAll(entity);
+      // Giữ vị trí của board trong danh sách; board đã xóa thì thêm vào cuối
+      const found = records.findIndex((record) => oldIds.has(record.id));
+      const others = records.filter((record) => !oldIds.has(record.id));
+      const at = found === -1 ? others.length : found;
+      writeArray(entity, others.toSpliced(at, 0, ...data[entity]));
+    }
+  } catch (error) {
+    // Chỉ đụng tới khóa đã bị ghi; xóa trước để có đủ chỗ ghi lại bản cũ
+    const changed = keys.filter((key, i) => {
+      return localStorage.getItem(key) !== backup[i];
+    });
+    changed.forEach((key) => localStorage.removeItem(key));
+    changed.forEach((key) => {
+      localStorage.setItem(key, backup[keys.indexOf(key)]);
+    });
+    throw error;
+  }
+  touchBoard("boards", { id: boardId });
+}
+
+/* ---------------------------------------------------------
+   8. Phiên đăng nhập và giao diện (khóa nextup.session, nextup.theme)
    --------------------------------------------------------- */
 
 // Phiên chỉ lưu mã và vai trò, không lưu mật khẩu

@@ -128,6 +128,8 @@
                 type="button"
                 id="board-undo"
                 aria-label="Hoàn tác"
+                aria-keyshortcuts="Control+Z"
+                title="Hoàn tác (Ctrl+Z)"
                 disabled
               >
                 <svg
@@ -148,6 +150,8 @@
                 type="button"
                 id="board-redo"
                 aria-label="Làm lại"
+                aria-keyshortcuts="Control+Y"
+                title="Làm lại (Ctrl+Y)"
                 disabled
               >
                 <svg
@@ -169,7 +173,12 @@
               <button class="btn hide-mobile" type="button" id="board-export">
                 Export JSON
               </button>
-              <a class="btn btn--primary" href="#task-form" data-focus-key="add"
+              <a
+                class="btn btn--primary"
+                href="#task-form"
+                data-focus-key="add"
+                title="Tạo task (Alt+N)"
+                aria-keyshortcuts="Alt+N"
                 >+ Task</a
               >
             </div>

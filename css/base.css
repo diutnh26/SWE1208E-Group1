@@ -916,6 +916,18 @@ a:hover {
   color: var(--danger);
 }
 
+/* Toast có nút, ví dụ "Hoàn tác" sau khi xóa */
+.toast--action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toast--action .btn {
+  flex: none;
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;

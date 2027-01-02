@@ -25,35 +25,53 @@
   color-scheme: light; /* nút #toggleBtn bên dưới đổi sang dark */
 
   /* ---------- Nền và bề mặt ---------- */
-  --bg: light-dark(#e3f0fb, #15192c);            /* nền trang */
-  --surface: light-dark(#ffffff, #1e2440);       /* card, modal, header */
-  --surface-alt: light-dark(#f4f9fd, #262d4d);   /* nền cột Kanban, ô nhập bị khóa */
-  --border: light-dark(#b6ccfe, #3b4161);        /* viền mảnh, đường kẻ */
-  --border-strong: light-dark(#7c86bb, #7480b8); /* viền ô nhập, viền card (>= 3:1) */
+  --bg: light-dark(#e3f0fb, #15192c); /* nền trang */
+  --surface: light-dark(#ffffff, #1e2440); /* card, modal, header */
+  --surface-alt: light-dark(
+    #f4f9fd,
+    #262d4d
+  ); /* nền cột Kanban, ô nhập bị khóa */
+  --border: light-dark(#b6ccfe, #3b4161); /* viền mảnh, đường kẻ */
+  --border-strong: light-dark(
+    #7c86bb,
+    #7480b8
+  ); /* viền ô nhập, viền card (>= 3:1) */
 
   /* ---------- Chữ ---------- */
-  --text: light-dark(#284ba3, #e3f0fb);          /* chữ chính */
-  --text-alt: light-dark(#4f62cd, #a2bbfb);      /* chữ phụ đậm: tiêu đề phụ, phần đầu màn hình */
-  --muted: light-dark(#5463aa, #aab4da);         /* chữ phụ, nhãn nhỏ */
+  --text: light-dark(#284ba3, #e3f0fb); /* chữ chính */
+  --text-alt: light-dark(
+    #4f62cd,
+    #a2bbfb
+  ); /* chữ phụ đậm: tiêu đề phụ, phần đầu màn hình */
+  --muted: light-dark(#5463aa, #aab4da); /* chữ phụ, nhãn nhỏ */
   --black: #000000;
 
   /* ---------- Màu chính (xanh dương) ---------- */
-  --primary: light-dark(#284ba3, #799fff);       /* nút, link, tab đang chọn */
+  --primary: light-dark(#284ba3, #799fff); /* nút, link, tab đang chọn */
   --primary-hover: light-dark(#284ba3, #a2bbfb);
-  --primary-bg: light-dark(#d1eaff, #2a3566);    /* nền mục đang chọn, tab active */
-  --on-primary: light-dark(#ffffff, #15192c);    /* chữ trên nền --primary */
-  --focus: light-dark(#4476f5, #a2bbfb);         /* vòng focus bàn phím */
-  --ring: light-dark(rgb(68 118 245 / 0.35), rgb(121 159 255 / 0.45)); /* viền sáng quanh ô nhập khi focus */
+  --primary-bg: light-dark(
+    #d1eaff,
+    #2a3566
+  ); /* nền mục đang chọn, tab active */
+  --on-primary: light-dark(#ffffff, #15192c); /* chữ trên nền --primary */
+  --focus: light-dark(#4476f5, #a2bbfb); /* vòng focus bàn phím */
+  --ring: light-dark(
+    rgb(68 118 245 / 0.35),
+    rgb(121 159 255 / 0.45)
+  ); /* viền sáng quanh ô nhập khi focus */
 
   /* ---------- Màu nhấn (ấm) ---------- */
   /* Nền đặc chỉ dùng cho một đến hai thành phần mỗi màn hình để giữ tác dụng thu hút. */
-  --accent: #fab691;                             /* peach: thẻ nổi bật, avatar */
-  --accent-2: #ff8da2;                           /* pink: thẻ nổi bật thứ hai, avatar thứ hai */
-  --accent-bg: light-dark(#fff1e8, #3a2b26);     /* nền thẻ tô ấm nhạt (peach) */
-  --accent-2-bg: light-dark(#ffeef1, #3b2333);   /* nền thẻ tô ấm nhạt (pink) */
-  --dot: #f77f89;                                /* coral: chấm đánh dấu (không chứa chữ) */
-  --logo: light-dark(#ff3274, #ff8da2);          /* chữ nhấn trong logo: chỉ chữ lớn đậm */
-  --on-accent: #15192c;                          /* chữ trên nền nhấn: không dùng chữ trắng */
+  --accent: #fab691; /* peach: thẻ nổi bật, avatar */
+  --accent-2: #ff8da2; /* pink: thẻ nổi bật thứ hai, avatar thứ hai */
+  --accent-bg: light-dark(#fff1e8, #3a2b26); /* nền thẻ tô ấm nhạt (peach) */
+  --accent-2-bg: light-dark(#ffeef1, #3b2333); /* nền thẻ tô ấm nhạt (pink) */
+  --dot: #f77f89; /* coral: chấm đánh dấu (không chứa chữ) */
+  --logo: light-dark(
+    #ff3274,
+    #ff8da2
+  ); /* chữ nhấn trong logo: chỉ chữ lớn đậm */
+  --on-accent: #15192c; /* chữ trên nền nhấn: không dùng chữ trắng */
 
   /* ---------- Trạng thái (chữ / nền nhạt) ---------- */
   --success: light-dark(#1a6b42, #5cc98d);
@@ -72,22 +90,36 @@
   --prio-low-bg: var(--success-bg);
 
   /* ---------- Nhãn và màu card (chữ / nền) ---------- */
-  --blue: light-dark(#284ba3, #a9bcf7);    --blue-bg: light-dark(#dfe8fc, #1f2b4d);
-  --green: light-dark(#1c6b43, #86d9a9);   --green-bg: light-dark(#d5f0d0, #173326);
-  --amber: light-dark(#7a4e00, #f0c46a);   --amber-bg: light-dark(#ffe9ba, #3a2c10);
-  --red: light-dark(#a82e27, #f5a39d);     --red-bg: light-dark(#fce5e3, #3e1b19);
-  --purple: light-dark(#6b3bb0, #c9aef3);  --purple-bg: light-dark(#efe6fb, #2d2145);
-  --teal: light-dark(#13675f, #7fd6cf);    --teal-bg: light-dark(#ddf3f2, #123533);
+  --blue: light-dark(#284ba3, #a9bcf7);
+  --blue-bg: light-dark(#dfe8fc, #1f2b4d);
+  --green: light-dark(#1c6b43, #86d9a9);
+  --green-bg: light-dark(#d5f0d0, #173326);
+  --amber: light-dark(#7a4e00, #f0c46a);
+  --amber-bg: light-dark(#ffe9ba, #3a2c10);
+  --red: light-dark(#a82e27, #f5a39d);
+  --red-bg: light-dark(#fce5e3, #3e1b19);
+  --purple: light-dark(#6b3bb0, #c9aef3);
+  --purple-bg: light-dark(#efe6fb, #2d2145);
+  --teal: light-dark(#13675f, #7fd6cf);
+  --teal-bg: light-dark(#ddf3f2, #123533);
 
   /* ---------- Bóng đổ và lớp phủ ---------- */
-  --shadow-sm: light-dark(rgb(21 25 44 / 0.08), rgb(0 0 0 / 0.4));  /* card task */
-  --shadow-md: light-dark(rgb(21 25 44 / 0.12), rgb(0 0 0 / 0.45)); /* hover, dropdown */
-  --shadow-lg: light-dark(rgb(21 25 44 / 0.2), rgb(0 0 0 / 0.6));   /* modal, menu mobile */
-  --backdrop: rgb(21 25 44 / 0.55);                                 /* nền mờ phía sau modal */
+  --shadow-sm: light-dark(
+    rgb(21 25 44 / 0.08),
+    rgb(0 0 0 / 0.4)
+  ); /* card task */
+  --shadow-md: light-dark(
+    rgb(21 25 44 / 0.12),
+    rgb(0 0 0 / 0.45)
+  ); /* hover, dropdown */
+  --shadow-lg: light-dark(
+    rgb(21 25 44 / 0.2),
+    rgb(0 0 0 / 0.6)
+  ); /* modal, menu mobile */
+  --backdrop: rgb(21 25 44 / 0.55); /* nền mờ phía sau modal */
 }
 
 /* Nút sáng/tối ở header: checkbox #toggleBtn có trên cả 8 trang */
 :root:has(#toggleBtn:checked) {
   color-scheme: dark;
 }
-

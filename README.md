@@ -2,7 +2,7 @@
 
 Group project for the SWE1208E Front-End Programming course (Semester 1B, 2026-2027), Topic 3: Kanban Task Management Application.
 
-> **Status:** Milestone 1 complete (HTML and CSS for all 8 pages, light and dark themes). Milestone 2 in progress: login, the board page, calendar, statistics, admin, import and export work with real data; the board list and undo/redo are next. Code freeze on 03/01/2027, final report on 07/01/2027.
+> **Status:** Milestone 1 complete (HTML and CSS for all 8 pages, light and dark themes). Milestone 2: all planned modules are written and work with real data; cross-browser testing and the Lighthouse review remain. Code freeze on 03/01/2027, final report on 07/01/2027.
 
 Live site: https://diutnh26.github.io/SWE1208E-Group1/
 
@@ -38,7 +38,7 @@ The app has three simulated roles:
 - Multiple boards; rename and reorder columns; reorder cards by dragging
 - Calendar view by due date with overdue tasks highlighted
 - Statistics page with charts (Chart.js)
-- Undo/redo and keyboard shortcuts
+- Undo/redo and keyboard shortcuts (Ctrl+Z, Ctrl+Y, Alt+N for a new task, Esc to close a dialog)
 - Import and export boards as JSON
 - Custom card colors
 - Simulated collaboration: assign cards to members, show avatars, filter by assignee
@@ -56,9 +56,9 @@ The app has three simulated roles:
 | `js/features/io.js`                    | Export a board to JSON, import as a new board    | Tình   | Done   |
 | `js/features/auth.js`                  | Login, registration, logout, role-based pages    | Thư Kỳ | Done   |
 | `js/features/board.js`                 | Board, columns, tasks, drag and drop, checklist  | Tình   | Done   |
-| `js/features/boards.js`                | Board list: create, rename and delete boards     | Tình   | Next   |
+| `js/features/boards.js`                | Board list: create, rename and delete boards     | Tình   | Done   |
 | `js/features/validate.js`, `filter.js` | Form validation; search, filter and sort tasks   | Thư Kỳ | Done   |
-| `js/features/history.js`               | Undo and redo, keyboard shortcuts                | Tình   | Next   |
+| `js/features/history.js`               | Undo and redo, keyboard shortcuts                | Tình   | Done   |
 
 ## Tech Stack
 
@@ -150,8 +150,10 @@ SWE1208E-Group1/
 │       ├── admin.js
 │       ├── auth.js
 │       ├── board.js
+│       ├── boards.js
 │       ├── calendar.js
 │       ├── filter.js
+│       ├── history.js
 │       ├── io.js
 │       ├── stats.js
 │       └── validate.js

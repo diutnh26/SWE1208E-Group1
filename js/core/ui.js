@@ -79,6 +79,34 @@ function boardIcon() {
   return svg;
 }
 
+// Icon ba chấm của nút tùy chọn trên cột và card board
+export function dotsIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  for (const x of [5, 12, 19]) {
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", 12);
+    dot.setAttribute("r", 2);
+    svg.append(dot);
+  }
+  return svg;
+}
+
+// Đọc ô nhập tên (board, cột): bỏ khoảng trắng thừa. Chỉ có khoảng trắng thì
+// required không bắt được, nên xóa trắng ô để trình duyệt báo lỗi
+export function readName(input) {
+  const name = input.value.trim().replace(/\s+/g, " ");
+  if (!name) {
+    input.value = "";
+    input.reportValidity();
+  }
+  return name;
+}
+
 /* ---------------------------------------------------------
    2. Ba trạng thái của một vùng dữ liệu
    Mỗi hàm thay toàn bộ nội dung của container bằng một khung .ui-state
@@ -217,13 +245,35 @@ function clearToasts() {
 /**
  * Hiện một thông báo ngắn rồi tự ẩn.
  * type: "info" (mặc định), "success", "danger"
+ * action: { label, onClick } thêm một nút, ví dụ "Hoàn tác" sau khi xóa.
+ * Toast có nút ở lại lâu hơn để kịp bấm.
  */
-export function toast(message, { type = "info", duration = 3000 } = {}) {
+export function toast(
+  message,
+  { type = "info", action = null, duration = action ? 8000 : 3000 } = {},
+) {
   const item = el(
     "div",
     { className: `toast${type === "info" ? "" : ` toast--${type}`}` },
-    message,
+    action ? el("span", {}, message) : message,
   );
+  if (action) {
+    item.classList.add("toast--action");
+    item.append(
+      el(
+        "button",
+        {
+          className: "btn btn--sm",
+          type: "button",
+          onClick: () => {
+            item.remove();
+            action.onClick();
+          },
+        },
+        action.label,
+      ),
+    );
+  }
   clearToasts();
   toastRegion().append(item);
   setTimeout(() => item.remove(), duration);
@@ -268,7 +318,12 @@ showPendingToast();
 let returnFocus = null;
 let returnKey = null;
 
-const openedModal = () => document.querySelector(".modal:target");
+// Xem theo hash thay cho :target, vì khi trang vừa tải trình duyệt có thể
+// chưa kịp áp dụng :target
+function openedModal() {
+  const target = document.getElementById(location.hash.slice(1));
+  return target?.classList.contains("modal") ? target : null;
+}
 
 /**
  * Đưa focus về phần tử có data-focus-key cho trước. Trang vẽ lại danh sách
@@ -358,3 +413,9 @@ export async function loadPage(container, render, options = {}) {
     showError(container, message, () => loadPage(container, render, options));
   }
 }
+
+// Nút Back của trình duyệt có thể hiện lại nguyên trang cũ từ bộ nhớ (bfcache),
+// với dữ liệu trước khi sửa ở trang khác. Tải lại để luôn đúng với localStorage
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});

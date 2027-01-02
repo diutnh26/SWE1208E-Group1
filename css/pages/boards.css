@@ -16,7 +16,6 @@ body {
   background-color: var(--surface);
 }
 
-/* Khung trang */
 /* Khung trang. Nhịp dọc theo thang 4/8:
    khối liền kề 24px; khối bám sát khối nó mô tả 12-16px;
    nhóm nội dung mới 32px (48px từ 768px).
@@ -38,19 +37,8 @@ body {
 }
 
 /* Thanh lọc đi sát lưới board mà nó lọc */
-.page > .toolbar + .board-grid {
+.page > .toolbar + .board-list {
   margin-top: 16px;
-}
-
-/* Phần mẫu trạng thái là nhóm nội dung khác: tách xa hơn */
-.page > section {
-  margin-top: 32px;
-}
-
-@media (min-width: 768px) {
-  .page > section {
-    margin-top: 48px;
-  }
 }
 
 /* Desktop: khoảng cách dọc gọn hơn. Trang vẫn cuộn bình thường
@@ -59,10 +47,6 @@ body {
   .page {
     padding-top: 24px;
     padding-bottom: 40px;
-  }
-
-  .page > section {
-    margin-top: 32px;
   }
 }
 
@@ -108,7 +92,8 @@ body {
   background: var(--surface);
   font-size: 16px;
   line-height: 24px;
-  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+  transition:
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
     box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -149,7 +134,7 @@ body {
 }
 
 /* ---------------------------------------------------------
-   4. Lưới board  (ul.board-grid)
+   4. Lưới board  (div#board-list > ul.board-grid)
    --------------------------------------------------------- */
 
 /* Lưới board */
@@ -181,7 +166,8 @@ body {
   background: var(--surface);
   box-shadow: 0 1px 2px var(--shadow-sm);
   overflow: hidden;
-  transition: box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+  transition:
+    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
     transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -227,14 +213,33 @@ body {
   gap: 8px;
 }
 
+/* Tên dài, không có khoảng trắng vẫn xuống dòng trong card */
 .board-card__title {
+  min-width: 0;
   font-size: 18px;
   line-height: 26px;
+  overflow-wrap: anywhere;
 }
 
 .board-card__title a {
   color: var(--text);
   text-decoration: none;
+}
+
+/* Vùng bấm của link phủ cả card; nút tùy chọn nằm trên vùng này */
+.board-card__title a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.board-card__header .btn {
+  position: relative;
+  z-index: 1;
+  flex: none;
 }
 
 .board-card__title a:hover {
@@ -273,6 +278,8 @@ body {
 .board-card--new {
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   min-height: 180px;
   padding: 24px; /* không có dải màu nên lề đều bốn cạnh */
   border: 2px dashed var(--border-strong);
@@ -296,43 +303,7 @@ body {
 }
 
 /* ---------------------------------------------------------
-   5. Mẫu trạng thái rỗng, đang tải, lỗi  (section)
-   Định dạng .empty-state, .skeleton, .alert nằm ở base.css phần 9
-   --------------------------------------------------------- */
-
-/* Mẫu trạng thái */
-.state-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 24px;
-}
-
-.state-grid__label {
-  margin-bottom: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-/* Xếp dọc */
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.stack > * {
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .state-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* ---------------------------------------------------------
-   6. Modal tạo board  (div#new-board.modal)
+   5. Modal tạo, sửa và xóa board  (div#board-form, div#confirm-delete)
    --------------------------------------------------------- */
 
 /* Modal */
@@ -417,6 +388,44 @@ textarea.input {
   color: var(--muted);
 }
 
+/* Ô chọn màu: radio ẩn, chấm tròn hiện màu của dải bên trái card */
+.color-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.color-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.color-option input + span {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.color-option input:checked + span {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface) inset;
+}
+
+.color-option input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .modal__footer {
   display: flex;
   flex-wrap: wrap;
@@ -424,6 +433,11 @@ textarea.input {
   gap: 8px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+
+/* Nút Xóa đứng riêng bên trái, xa nút Lưu để tránh bấm nhầm */
+.modal__footer .btn--danger {
+  margin-right: auto;
 }
 
 @media (min-width: 768px) {
@@ -436,5 +450,9 @@ textarea.input {
     max-width: 560px;
     padding: 32px;
     border-radius: 24px;
+  }
+
+  .modal__panel--sm {
+    max-width: 440px;
   }
 }

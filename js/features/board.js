@@ -7,7 +7,7 @@
    2. Đọc dữ liệu: cột, task, bộ lọc
    3. Dựng card và cột
    4. Vẽ lại trang
-   5. Thay đổi dữ liệu: di chuyển task, chạy một thao tác và báo lỗi
+   5. Thay đổi dữ liệu: chạy một thao tác, hoàn tác, di chuyển task
    6. Kéo thả bằng HTML5 Drag and Drop API
    7. Modal tạo, sửa task  (div#task-form)
    8. Modal chi tiết task, checklist  (div#task-detail)
@@ -21,10 +21,12 @@
 import * as storage from "../core/storage.js";
 import {
   closeModal,
+  dotsIcon,
   el,
   focusByKey,
   loadPage,
   openModal,
+  readName,
   showEmpty,
   toast,
 } from "../core/ui.js";
@@ -38,6 +40,7 @@ import {
   visibleBoards,
 } from "../core/utils.js";
 import { filterTasks, sortTasks } from "./filter.js";
+import { bindShortcuts, createHistory } from "./history.js";
 
 /* ---------------------------------------------------------
    1. Trạng thái trang và board đang mở
@@ -251,23 +254,6 @@ function taskCard(task, ctx, columnIndex) {
       moveButton(task, ctx.columns[columnIndex + 1], "next"),
     ),
   );
-}
-
-// Nút "..." dùng lại hình ba chấm của bản tĩnh
-function dotsIcon() {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("fill", "currentColor");
-  svg.setAttribute("aria-hidden", "true");
-  for (const x of [5, 12, 19]) {
-    const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("cx", x);
-    dot.setAttribute("cy", 12);
-    dot.setAttribute("r", 2);
-    svg.append(dot);
-  }
-  return svg;
 }
 
 // Màu cột theo vị trí: cột đầu, các cột giữa, cột cuối (hoàn thành)
@@ -495,23 +481,89 @@ function renderNotFound() {
    5. Thay đổi dữ liệu
    --------------------------------------------------------- */
 
-// Chạy một thao tác ghi dữ liệu rồi vẽ lại. Trả về true nếu thành công
-function change(action) {
+let undoToast = null; // thông báo "Đã xóa..." đang có nút Hoàn tác
+
+// Hai nút trên thanh board: tên thao tác hiện khi rê chuột
+function updateHistoryButtons({ undo, redo }) {
+  const undoButton = $("#board-undo");
+  const redoButton = $("#board-redo");
+  undoButton.disabled = !undo;
+  redoButton.disabled = !redo;
+  undoButton.title = undo ? `Hoàn tác: ${undo} (Ctrl+Z)` : "Hoàn tác (Ctrl+Z)";
+  redoButton.title = redo ? `Làm lại: ${redo} (Ctrl+Y)` : "Làm lại (Ctrl+Y)";
+  // Nút trong thông báo chỉ đúng với thao tác vừa xong
+  undoToast?.remove();
+}
+
+const actions = createHistory({ onChange: updateHistoryButtons });
+
+function reportError(error) {
+  const known = error.name === "StorageError";
+  if (!known) console.error(error);
+  toast(known ? error.message : "Đã có lỗi khi lưu thay đổi.", {
+    type: "danger",
+  });
+}
+
+// Chạy một thao tác ghi dữ liệu, ghi vào lịch sử rồi vẽ lại.
+// label là tên thao tác, ví dụ: xóa task "Viết báo cáo".
+// Trả về true nếu thành công; lỗi giữa chừng thì trả dữ liệu về như trước
+function change(label, action) {
+  const before = storage.getBoardData(state.boardId);
+  if (!before) {
+    render(); // board vừa bị xóa ở tab khác
+    return false;
+  }
   let ok = true;
   try {
     action();
+    actions.record(label, before, storage.getBoardData(state.boardId));
   } catch (error) {
     ok = false;
-    if (error.name !== "StorageError") console.error(error);
-    toast(
-      error.name === "StorageError"
-        ? error.message
-        : "Đã có lỗi khi lưu thay đổi.",
-      { type: "danger" },
-    );
+    try {
+      storage.setBoardData(state.boardId, before);
+    } catch {
+      // Bộ nhớ vẫn đầy: giữ dữ liệu đang có, lỗi gốc được báo bên dưới
+    }
+    reportError(error);
   }
   render();
   return ok;
+}
+
+// direction: "undo" hoặc "redo"
+function travel(direction) {
+  const hadFocus = document.activeElement !== document.body;
+  let label = null;
+  try {
+    label = actions[direction]((data) =>
+      storage.setBoardData(state.boardId, data),
+    );
+  } catch (error) {
+    reportError(error);
+    return;
+  }
+  const text = direction === "undo" ? "hoàn tác" : "làm lại";
+  if (!label) {
+    toast(`Không còn thao tác nào để ${text}.`);
+    return;
+  }
+  render();
+  toast(`Đã ${text}: ${label}.`, { type: "success" });
+  // Nút vừa bấm có thể đã tắt, hoặc card đang focus không còn: đưa focus
+  // sang nút còn dùng được để người dùng bàn phím không bị về đầu trang
+  const focused = document.activeElement;
+  if (hadFocus && (focused === document.body || focused.disabled)) {
+    $("#board-undo:enabled, #board-redo:enabled")?.focus();
+  }
+}
+
+// Thông báo sau khi xóa, kèm nút Hoàn tác
+function toastDeleted(message) {
+  undoToast = toast(message, {
+    type: "success",
+    action: { label: "Hoàn tác", onClick: () => travel("undo") },
+  });
 }
 
 // Ghi lại order 0, 1, 2... theo thứ tự trong mảng, chỉ lưu bản ghi bị đổi
@@ -534,7 +586,9 @@ function placeTask(taskId, columnId, beforeId = null) {
 
 function moveToColumn(taskId, column) {
   const task = storage.getById("tasks", taskId);
-  const moved = change(() => placeTask(taskId, column.id));
+  const moved = change(`chuyển "${task.title}" sang ${column.title}`, () =>
+    placeTask(taskId, column.id),
+  );
   if (!moved) return;
   toast(`Đã chuyển "${task.title}" sang ${column.title}.`, { type: "success" });
   // Nút vừa bấm có thể không còn (card đã ở cột ngoài cùng)
@@ -609,7 +663,11 @@ function dropTask(event, columnId) {
   dropZone.remove();
 
   if (!task || !column) return;
-  const moved = change(() => placeTask(taskId, columnId, beforeId));
+  const label =
+    task.columnId === columnId
+      ? `đổi vị trí "${task.title}"`
+      : `chuyển "${task.title}" sang ${column.title}`;
+  const moved = change(label, () => placeTask(taskId, columnId, beforeId));
   if (moved && task.columnId !== columnId) {
     toast(`Đã chuyển "${task.title}" sang ${column.title}.`, {
       type: "success",
@@ -735,7 +793,8 @@ taskForm.addEventListener("submit", (event) => {
   };
 
   let taskId = state.editingId;
-  const saved = change(() => {
+  const label = `${taskId ? "sửa" : "tạo"} task "${data.title}"`;
+  const saved = change(label, () => {
     if (taskId) {
       const columnChanged =
         storage.getById("tasks", taskId)?.columnId !== columnId;
@@ -831,7 +890,10 @@ function renderChecklist(taskId) {
             "data-focus-key": `subtask:${subtask.id}`,
             onChange: (event) => {
               const done = event.currentTarget.checked;
-              change(() => storage.update("subtasks", subtask.id, { done }));
+              change(
+                `${done ? "đánh dấu xong" : "bỏ đánh dấu"} "${subtask.title}"`,
+                () => storage.update("subtasks", subtask.id, { done }),
+              );
               renderChecklist(taskId);
             },
           }),
@@ -848,7 +910,9 @@ function renderChecklist(taskId) {
             type: "button",
             "aria-label": `Xóa việc nhỏ ${subtask.title}`,
             onClick: () => {
-              change(() => storage.remove("subtasks", subtask.id));
+              change(`xóa việc nhỏ "${subtask.title}"`, () =>
+                storage.remove("subtasks", subtask.id),
+              );
               renderChecklist(taskId);
               $("#new-subtask").focus();
             },
@@ -879,7 +943,7 @@ $(".checklist__add").addEventListener("submit", (event) => {
     return;
   }
   const last = taskSubtasks(state.detailId).at(-1);
-  const saved = change(() =>
+  const saved = change(`thêm việc nhỏ "${title}"`, () =>
     storage.insert("subtasks", {
       taskId: state.detailId,
       title,
@@ -903,9 +967,10 @@ $("#detail-delete").addEventListener("click", () => {
       ? `Task và ${count} việc nhỏ trong checklist sẽ bị xóa.`
       : "Task sẽ bị xóa khỏi board.",
     action: () => {
-      if (change(() => storage.remove("tasks", task.id))) {
-        toast(`Đã xóa "${task.title}".`, { type: "success" });
-      }
+      const removed = change(`xóa task "${task.title}"`, () =>
+        storage.remove("tasks", task.id),
+      );
+      if (removed) toastDeleted(`Đã xóa "${task.title}".`);
     },
   });
 });
@@ -913,16 +978,6 @@ $("#detail-delete").addEventListener("click", () => {
 /* ---------------------------------------------------------
    9. Modal đổi tên board, thêm và sửa cột, xác nhận xóa
    --------------------------------------------------------- */
-
-// Đọc ô tên: bỏ khoảng trắng thừa; chỉ có khoảng trắng thì báo lỗi
-function readName(input) {
-  const name = input.value.trim().replace(/\s+/g, " ");
-  if (!name) {
-    input.value = "";
-    input.reportValidity();
-  }
-  return name;
-}
 
 $("#board-rename").addEventListener("click", () => {
   $("#board-name").value = currentBoard().title;
@@ -934,7 +989,10 @@ $("#board-form form").addEventListener("submit", (event) => {
   event.preventDefault();
   const title = readName($("#board-name"));
   if (!title) return;
-  if (change(() => storage.update("boards", state.boardId, { title }))) {
+  const saved = change(`đổi tên board thành "${title}"`, () =>
+    storage.update("boards", state.boardId, { title }),
+  );
+  if (saved) {
     closeModal();
     toast("Đã đổi tên board.", { type: "success" });
   }
@@ -961,7 +1019,10 @@ $("#column-form form").addEventListener("submit", (event) => {
   const title = readName($("#column-name"));
   if (!title) return;
 
-  const saved = change(() => {
+  const label = state.columnId
+    ? `đổi tên cột thành "${title}"`
+    : `thêm cột "${title}"`;
+  const saved = change(label, () => {
     if (state.columnId) {
       storage.update("columns", state.columnId, { title });
       return;
@@ -992,7 +1053,9 @@ function shiftColumn(step) {
   if (from === -1 || to < 0 || to >= columns.length) return;
   const [column] = columns.splice(from, 1);
   columns.splice(to, 0, column);
-  change(() => saveOrder("columns", columns));
+  change(`đổi vị trí cột "${column.title}"`, () =>
+    saveOrder("columns", columns),
+  );
   // Modal vẫn mở để bấm tiếp; cập nhật nút theo vị trí mới
   $("#column-left").disabled = to === 0;
   $("#column-right").disabled = to === columns.length - 1;
@@ -1010,9 +1073,10 @@ $("#column-delete").addEventListener("click", () => {
       ? `${count} task trong cột cũng bị xóa. Chuyển task sang cột khác trước nếu muốn giữ lại.`
       : "Cột chưa có task nào.",
     action: () => {
-      if (change(() => storage.remove("columns", column.id))) {
-        toast(`Đã xóa cột "${column.title}".`, { type: "success" });
-      }
+      const removed = change(`xóa cột "${column.title}"`, () =>
+        storage.remove("columns", column.id),
+      );
+      if (removed) toastDeleted(`Đã xóa cột "${column.title}".`);
     },
   });
 });
@@ -1046,9 +1110,14 @@ $('.board-bar a[href="#task-form"]').addEventListener("click", (event) => {
   openTaskForm();
 });
 
+$("#board-undo").addEventListener("click", () => travel("undo"));
+$("#board-redo").addEventListener("click", () => travel("redo"));
+
 // Dữ liệu thay đổi ở một tab khác: vẽ lại board đang xem
 window.addEventListener("storage", (event) => {
   if (!event.key?.startsWith("nextup.") || event.key === "nextup.theme") return;
+  // Hoàn tác khôi phục bản chụp cũ nên sẽ ghi đè thay đổi của tab kia
+  actions.clear();
   render();
   if ($("#task-detail:target")) renderDetail();
 });
@@ -1061,6 +1130,12 @@ loadPage(boardArea, () => {
   state.boardId = board?.id ?? null;
   render();
   if (!board) return;
+
+  bindShortcuts({
+    undo: () => travel("undo"),
+    redo: () => travel("redo"),
+    create: () => openTaskForm(),
+  });
 
   // Ghi id lên URL để tải lại, gửi link hay Export đều đúng board này.
   // Bỏ task khỏi URL để lần tải lại sau không tự mở chi tiết nữa.
